@@ -21,8 +21,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <Nav />
           <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-12 sm:py-16">{children}</main>
-          <footer className="border-t border-line py-6 text-center text-xs text-muted">
-            A demonstration project. Tickets grant no real-world admission.
+          <footer className="space-y-1 border-t border-line px-5 py-6 text-center text-xs text-muted">
+            <p>Tickets grant no real-world admission.</p>
+            <p>
+              Independent smart-contract demonstration. Not affiliated with or endorsed by the
+              University of Florida, Howdy&apos;s, or Pi Kappa Alpha.
+            </p>
           </footer>
         </Providers>
       </body>
