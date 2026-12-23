@@ -1,0 +1,36 @@
+{
+  "name": "Piketoberfest: Annual Fall Party",
+  "description": "A sample guest list pass for Piketoberfest, the Annual Fall Party. Minted by TicketPass, a smart contract ticketing demo on Base. This ticket does not admit anyone to a real event, and the project is not affiliated with or endorsed by Pi Kappa Alpha.",
+  "image": "https://ticket-demo-live.vercel.app/nft/3.png",
+  "external_url": "https://ticket-demo-live.vercel.app",
+  "attributes": [
+    {
+      "trait_type": "Event",
+      "value": "Piketoberfest"
+    },
+    {
+      "trait_type": "Pass",
+      "value": "Guest List Pass"
+    },
+    {
+      "trait_type": "Date",
+      "value": "Sat, Oct 23, 2027"
+    },
+    {
+      "trait_type": "Venue",
+      "value": "Fraternity Row · Gainesville"
+    },
+    {
+      "trait_type": "Entry",
+      "value": "Doors 10:00 PM"
+    },
+    {
+      "trait_type": "Access",
+      "value": "On-Chain QR · Verified"
+    },
+    {
+      "trait_type": "Serial",
+      "value": "PIKE-OCT-003"
+    }
+  ]
+}

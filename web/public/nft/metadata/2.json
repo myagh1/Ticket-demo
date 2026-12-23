@@ -1,0 +1,36 @@
+{
+  "name": "Wac's: Friday Night in Midtown",
+  "description": "A sample skip-the-line pass for Wac's, Friday Night in Midtown. Minted by TicketPass, a smart contract ticketing demo on Base. This ticket does not admit anyone to a real event, and the project is not affiliated with or endorsed by Wac's.",
+  "image": "https://ticket-demo-live.vercel.app/nft/2.png",
+  "external_url": "https://ticket-demo-live.vercel.app",
+  "attributes": [
+    {
+      "trait_type": "Event",
+      "value": "Wac's"
+    },
+    {
+      "trait_type": "Pass",
+      "value": "Skip-the-Line Pass"
+    },
+    {
+      "trait_type": "Date",
+      "value": "Fri, Oct 22, 2027"
+    },
+    {
+      "trait_type": "Venue",
+      "value": "Wac's · Gainesville, FL"
+    },
+    {
+      "trait_type": "Entry",
+      "value": "Doors 9:00 PM"
+    },
+    {
+      "trait_type": "Access",
+      "value": "Priority Entry · 21+"
+    },
+    {
+      "trait_type": "Serial",
+      "value": "WAC-VIP-002"
+    }
+  ]
+}

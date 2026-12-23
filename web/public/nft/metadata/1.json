@@ -1,0 +1,36 @@
+{
+  "name": "Gators Football: Saturday at the Swamp",
+  "description": "A sample gameday pass for Gators Football, Saturday at the Swamp. Minted by TicketPass, a smart contract ticketing demo on Base. This ticket does not admit anyone to a real event, and the project is not affiliated with or endorsed by the University of Florida.",
+  "image": "https://ticket-demo-live.vercel.app/nft/1.png",
+  "external_url": "https://ticket-demo-live.vercel.app",
+  "attributes": [
+    {
+      "trait_type": "Event",
+      "value": "Gators Football"
+    },
+    {
+      "trait_type": "Pass",
+      "value": "Gameday Pass"
+    },
+    {
+      "trait_type": "Date",
+      "value": "Sat, Oct 16, 2027"
+    },
+    {
+      "trait_type": "Venue",
+      "value": "Ben Hill Griffin Stadium"
+    },
+    {
+      "trait_type": "Entry",
+      "value": "Sec 28 · Row 14"
+    },
+    {
+      "trait_type": "Access",
+      "value": "Student Section · Gate 7"
+    },
+    {
+      "trait_type": "Serial",
+      "value": "UF-SWP-001"
+    }
+  ]
+}

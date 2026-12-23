@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </p>
                 <p>
                   TicketPass is an independent smart contract demo. It is not affiliated with or
-                  endorsed by the University of Florida, Howdy&apos;s, or Pi Kappa Alpha.
+                  endorsed by the University of Florida, Wac&apos;s, or Pi Kappa Alpha.
                 </p>
               </div>
             </div>
