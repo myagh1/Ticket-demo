@@ -13,10 +13,12 @@ import { useStatus } from "@/hooks/useStatus";
 import { NETWORKS } from "@/lib/networks";
 import { wagmiConfig } from "@/lib/wagmi";
 
-const baseTheme = lightTheme({ accentColor: "#2141c6", borderRadius: "small" });
+const baseTheme = lightTheme({ accentColor: "#5266eb", borderRadius: "large" });
 const theme = {
   ...baseTheme,
-  fonts: { body: "var(--font-jakarta), sans-serif" },
+  colors: { ...baseTheme.colors, connectButtonText: "#181d27", modalText: "#181d27" },
+  fonts: { body: "var(--font-dm-sans), sans-serif" },
+  radii: { ...baseTheme.radii, connectButton: "9999px" },
   shadows: { ...baseTheme.shadows, connectButton: "none" },
 };
 

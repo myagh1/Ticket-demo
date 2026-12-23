@@ -4,7 +4,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
-
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import type { Hash } from "viem";
@@ -12,7 +11,6 @@ import { useAccount } from "wagmi";
 
 import { AddToWalletButton } from "@/components/AddToWalletButton";
 import { primaryButton, secondaryButton } from "@/components/buttons";
-import { Index } from "@/components/layout";
 import { MobileMetaMaskLink } from "@/components/MobileMetaMaskLink";
 import { TicketStub } from "@/components/TicketStub";
 import { Turnstile } from "@/components/Turnstile";
@@ -63,7 +61,7 @@ type Failure = { message: string; receipt?: Receipt };
 
 function describe(error: unknown): Failure {
   if (error instanceof MintError) return { message: error.message, receipt: error.receipt };
-  return { message: "Something went wrong. Check My Tickets before trying again." };
+  return { message: "Something went wrong. Check My tickets before trying again." };
 }
 
 export function MintPanel() {
@@ -87,7 +85,7 @@ export function MintPanel() {
       const result = await readJson(
         await request(
           "/api/mint",
-          "The connection dropped while minting. Check My Tickets before trying again.",
+          "The connection dropped while minting. Check My tickets before trying again.",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -120,13 +118,13 @@ export function MintPanel() {
       : null;
 
   return (
-    <div className="shell grid items-start gap-x-14 gap-y-12 pb-20 sm:pb-28 lg:grid-cols-12">
-      <fieldset disabled={busy} className="min-w-0 border-b border-line lg:col-span-7">
+    <div className="shell grid items-start gap-x-12 gap-y-10 pb-20 sm:pb-28 lg:grid-cols-12">
+      <fieldset disabled={busy} className="min-w-0 space-y-4 lg:col-span-7">
         <legend className="sr-only">Choose an event</legend>
-        {EVENTS.map((event, index) => (
+        {EVENTS.map((event) => (
           <label
             key={event.id}
-            className="group flex cursor-pointer items-center gap-4 border-t border-line py-7 has-focus-visible:outline-2 has-focus-visible:outline-accent sm:gap-7 sm:py-9"
+            className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:border-[#c9ced8] has-checked:border-accent has-checked:shadow-raised has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:gap-7 sm:p-6"
           >
             <input
               type="radio"
@@ -135,19 +133,13 @@ export function MintPanel() {
               checked={selected.id === event.id}
               onChange={() => setSelected(event)}
             />
-            <span className="hidden self-start sm:block" aria-hidden>
-              <Index value={index + 1} className="text-muted group-has-checked:text-accent" />
-            </span>
-            <div
-              className="w-28 shrink-0 transition-transform duration-300 ease-out group-hover:-rotate-1 group-has-checked:-rotate-3 sm:w-52"
-              aria-hidden
-            >
+            <div className="w-24 shrink-0 sm:w-48" aria-hidden>
               <TicketStub event={event} compact />
             </div>
             <span className="min-w-0 flex-1">
               <span className="type-subtitle block">{event.name}</span>
               <span className="block text-sm">{event.subtitle}</span>
-              <span className="mt-2.5 block text-[13px] leading-relaxed text-muted">
+              <span className="mt-2 block text-sm leading-relaxed text-muted">
                 {event.date}
                 <br />
                 {event.venue}
@@ -156,7 +148,7 @@ export function MintPanel() {
               </span>
             </span>
             <span
-              className="grid size-5 shrink-0 place-items-center rounded-full border border-ink/25 bg-white transition-colors group-has-checked:border-accent group-has-checked:bg-accent"
+              className="grid size-5 shrink-0 place-items-center rounded-full border border-[#c9ced8] bg-white transition-colors group-has-checked:border-accent group-has-checked:bg-accent"
               aria-hidden
             >
               <Check className="size-3 text-white opacity-0 group-has-checked:opacity-100" />
@@ -165,24 +157,21 @@ export function MintPanel() {
         ))}
       </fieldset>
 
-      <div className="min-w-0 drop-shadow-[0_14px_24px_rgb(17_19_21/0.14)] lg:sticky lg:top-28 lg:col-span-5">
-        <div className="band relative overflow-hidden rounded-t-[3px] px-6 pt-6 pb-7 sm:px-8">
-          <div className="rosette -top-24 -right-24 w-80 bg-canvas/15" aria-hidden />
-          <p className="relative text-sm text-canvas/75">
-            {state.step === "confirmed" ? "Paid by the relayer" : "You pay"}
-          </p>
-          <p className="relative mt-1 font-serif text-7xl leading-none tracking-tight">$0.00</p>
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-line bg-white shadow-raised lg:sticky lg:top-28 lg:col-span-5">
+        <div className="border-b border-line px-6 py-6 sm:px-8">
+          <p className="text-sm text-muted">{state.step === "confirmed" ? "You paid" : "You pay"}</p>
+          <p className="mt-1 text-4xl font-medium tracking-tight tabular-nums">$0.00</p>
         </div>
-        <div className="space-y-6 bg-white px-6 pt-7 pb-6 sm:px-8">
+        <div className="space-y-6 px-6 py-6 sm:px-8 sm:pb-8">
           {state.step !== "idle" && state.step !== "error" && (
             <Stepper step={state.step} network={network} />
           )}
 
           {state.step === "confirmed" ? (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-              <h2 className="type-subtitle">Your ticket is on-chain</h2>
+              <h2 className="type-subtitle">The ticket is yours</h2>
               <p className="mt-1 text-sm text-muted">
-                {state.event.name} — {state.event.subtitle}
+                {state.event.name}, {state.event.subtitle}
               </p>
               <p className="mt-3 text-sm">
                 <ExplorerLink href={txUrl(state.receipt.network, state.receipt.txHash)}>
@@ -198,7 +187,7 @@ export function MintPanel() {
               </div>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Link href={`/tickets?network=${state.receipt.network}`} className={primaryButton}>
-                  View in My Tickets
+                  View my tickets
                 </Link>
                 {openseaUrl && (
                   <a
@@ -222,13 +211,12 @@ export function MintPanel() {
           ) : (
             <>
               <div>
-                <h2 className="type-subtitle">Order summary</h2>
-                <dl className="mt-4 divide-y divide-dashed divide-line border-y border-dashed border-line text-sm">
+                <h2 className="type-subtitle">Your order</h2>
+                <dl className="mt-2 divide-y divide-line text-[15px]">
                   <SummaryRow label="Ticket" value={`${selected.name}, ${selected.pass}`} />
                   <SummaryRow label="Network" value={status ? NETWORKS[network].label : "Checking…"} />
-                  <SummaryRow label="Mint fee" value="$0.00" />
-                  <SummaryRow label="Network gas" value="Paid by the relayer" />
-
+                  <SummaryRow label="Ticket price" value="$0.00" />
+                  <SummaryRow label="Network fee" value="Paid by this site" />
                 </dl>
               </div>
 
@@ -236,7 +224,7 @@ export function MintPanel() {
                 <Turnstile key={attempt} siteKey={SITE_KEY} onToken={onToken} />
               ) : (
                 <p className="text-sm text-red-700">
-                  Minting is unavailable: human verification is not configured.
+                  Minting is unavailable: human verification is not set up.
                 </p>
               )}
 
@@ -248,7 +236,7 @@ export function MintPanel() {
                   className={`${primaryButton} w-full`}
                 >
                   {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
-                  {busy ? "Minting…" : "Mint Free Ticket"}
+                  {busy ? "Minting…" : "Mint free ticket"}
                 </button>
               ) : (
                 <button type="button" onClick={openConnectModal} className={`${primaryButton} w-full`}>
@@ -259,7 +247,7 @@ export function MintPanel() {
               <MobileMetaMaskLink />
 
               {state.step === "error" && (
-                <div role="alert" className="rounded-[3px] border border-line bg-canvas p-4 text-sm">
+                <div role="alert" className="rounded-xl border border-line bg-surface p-4 text-sm">
                   <p>{state.message}</p>
                   {state.receipt && (
                     <p className="mt-2">
@@ -273,7 +261,6 @@ export function MintPanel() {
             </>
           )}
         </div>
-        <div className="receipt-edge bg-white" aria-hidden />
       </div>
     </div>
   );
@@ -295,7 +282,7 @@ function Stepper({
   step: "sponsoring" | "confirmed";
   network: NetworkName;
 }) {
-  const labels = ["Sponsoring Gas", `Confirmed on ${NETWORKS[network].short}`];
+  const labels = ["Paying the network fee", `Confirmed on ${NETWORKS[network].short}`];
   const current = { sponsoring: 0, confirmed: 2 }[step];
 
   return (

@@ -35,7 +35,7 @@ function describe(error: unknown): string {
     const revert = error.walk((e) => e instanceof ContractFunctionRevertedError);
     if (revert instanceof ContractFunctionRevertedError) {
       return revert.data?.errorName === "TokenNotTransferable"
-        ? "This ticket is soulbound and cannot be transferred."
+        ? "This ticket is locked to its first owner, so it cannot be transferred."
         : "The contract rejected this transfer. Check the recipient can receive tickets.";
     }
     if (/insufficient funds/i.test(error.message)) {
@@ -108,7 +108,7 @@ export function TransferModal({
   const hash = "hash" in state ? state.hash : undefined;
 
   return (
-    <Modal title={`Transfer 1 × ${event.name}`} onClose={onClose}>
+    <Modal title={`Send your ${event.name} ticket`} onClose={onClose}>
       {state.step === "confirmed" ? (
         <p role="status" className="text-sm">
           Transfer confirmed. The ticket now belongs to{" "}
@@ -125,14 +125,14 @@ export function TransferModal({
               placeholder="0x…"
               autoComplete="off"
               spellCheck={false}
-              className="mt-1.5 w-full rounded-[3px] border border-ink/20 px-3 py-2.5 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+              className="mt-1.5 w-full rounded-xl border border-[#c9ced8] px-3 py-2.5 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
             />
           </label>
           {to && !valid && (
             <p className="text-sm text-red-700">Enter a valid address other than your own.</p>
           )}
           <p className="text-sm text-muted">
-            Transfers are permanent, and your wallet pays a small gas fee on{" "}
+            A transfer can&apos;t be undone. Your wallet pays a small network fee on{" "}
             {NETWORKS[network].label}.
           </p>
           <button type="submit" disabled={!valid || busy} className={`${primaryButton} w-full`}>

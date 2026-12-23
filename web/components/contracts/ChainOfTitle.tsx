@@ -19,31 +19,31 @@ const TOKEN: Link[] = [
 /** The same made-up house, traced through paper records and through a deed token. */
 export function ChainOfTitle() {
   return (
-    <figure className="mt-16 sm:mt-20">
-      <div className="grid gap-x-14 gap-y-12 md:grid-cols-2 lg:grid-cols-1">
+    <figure className="mt-14 sm:mt-16">
+      <div className="grid gap-x-14 gap-y-12 rounded-2xl border border-line bg-white p-6 shadow-raised sm:p-10 md:grid-cols-2 lg:grid-cols-1">
         <Chain title="County records" links={RECORDS} />
-        <Chain title="Deed token" links={TOKEN} bright />
+        <Chain title="Deed token" links={TOKEN} accent />
       </div>
-      <figcaption className="mt-8 text-[13px] text-canvas/65">
-        Illustration of one imaginary house, as if deed tokens had existed since 1987.
+      <figcaption className="mt-4 text-sm text-muted">
+        An imaginary house, drawn as if deed tokens had existed since 1987.
       </figcaption>
     </figure>
   );
 }
 
-function Chain({ title, links, bright = false }: { title: string; links: Link[]; bright?: boolean }) {
+function Chain({ title, links, accent = false }: { title: string; links: Link[]; accent?: boolean }) {
   return (
     <div className="gap-x-10 lg:grid lg:grid-cols-[9rem_1fr]">
-      <p className="type-subtitle">{title}</p>
-      <ol className="mt-5 lg:mt-2 lg:grid lg:grid-cols-5">
+      <p className="font-medium">{title}</p>
+      <ol className="mt-5 lg:mt-1 lg:grid lg:grid-cols-5">
         {links.map(({ year, label, missing }, index) => {
           // A missing record breaks the line on both sides of it.
           const broken = missing || links[index + 1]?.missing;
           const line = broken
-            ? "border-dashed border-canvas/35"
-            : bright
-              ? "border-accent-light"
-              : "border-canvas/60";
+            ? "border-dashed border-[#c9ced8]"
+            : accent
+              ? "border-accent"
+              : "border-[#aab1be]";
           return (
             <li key={year} className="relative pb-6 pl-8 last:pb-0 lg:pt-8 lg:pr-5 lg:pb-0 lg:pl-0">
               {index < links.length - 1 && (
@@ -55,14 +55,14 @@ function Chain({ title, links, bright = false }: { title: string; links: Link[];
               <span
                 className={`absolute top-1.5 left-0 size-3.5 rounded-full border-2 lg:top-0 ${
                   missing
-                    ? "border-dashed border-canvas/60 bg-ink"
-                    : bright
-                      ? "border-accent-light bg-accent-light"
-                      : "border-canvas/60 bg-canvas"
+                    ? "border-dashed border-[#aab1be] bg-white"
+                    : accent
+                      ? "border-accent bg-accent"
+                      : "border-[#aab1be] bg-[#aab1be]"
                 }`}
                 aria-hidden
               />
-              <span className="block font-mono text-[13px] text-canvas/65">{year}</span>
+              <span className="block text-sm text-muted tabular-nums">{year}</span>
               <span className="mt-0.5 block text-[15px] leading-snug text-pretty">{label}</span>
             </li>
           );

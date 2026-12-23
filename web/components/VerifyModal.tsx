@@ -24,13 +24,13 @@ export function VerifyModal({ event, network, contract, owner, onClose }: Ticket
   const payload = JSON.stringify(proof);
 
   return (
-    <Modal title={`${event.name} — ${event.subtitle}`} onClose={onClose}>
+    <Modal title={`${event.name}: ${event.subtitle}`} onClose={onClose}>
       <p className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
         <BadgeCheck className="size-3.5" aria-hidden />
         Ownership verified on {NETWORKS[network].label}
       </p>
       <div className="my-5 flex justify-center">
-        <div className="rounded-[3px] border border-line p-4">
+        <div className="rounded-xl border border-line p-4">
           <QRCodeSVG value={payload} size={192} title="Ticket ownership proof" />
         </div>
       </div>

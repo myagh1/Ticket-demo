@@ -32,13 +32,13 @@ export function Modal({
         onClose();
       }}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] bg-transparent p-0 text-ink backdrop:bg-ink/60"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] bg-transparent p-0 text-ink backdrop:bg-[#667089]/35 backdrop:backdrop-blur-[2px]"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="rounded-[3px] bg-white p-6 shadow-raised"
+        className="rounded-2xl bg-white p-6 shadow-raised"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id={titleId} className="type-subtitle">
@@ -48,7 +48,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1 text-muted hover:bg-ink/5 hover:text-ink"
+            className="rounded-full p-1 text-muted hover:bg-surface hover:text-ink"
           >
             <X className="size-5" />
           </button>

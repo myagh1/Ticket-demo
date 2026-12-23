@@ -20,11 +20,11 @@ export function MobileMetaMaskLink() {
 
   return (
     <div className="text-sm">
-      <a href={href} className="font-medium text-accent underline underline-offset-4">
+      <a href={href} className="font-medium text-accent-hover underline underline-offset-4">
         Open in MetaMask
       </a>
       <p className="mt-1 text-muted">
-        Or connect Coinbase Wallet with Face ID or a passkey right here in your browser.
+        Or stay in this browser and connect Coinbase Wallet with Face ID or a passkey.
       </p>
     </div>
   );

@@ -1,36 +1,35 @@
 import type { ReactNode } from "react";
 
 import { ChainOfTitle } from "@/components/contracts/ChainOfTitle";
-import { Index } from "@/components/layout";
 
 const MARKETS = [
   {
-    title: "Instant payments and T+0 settlement",
-    lead: "Most payments are a promise first and a transfer later. On a blockchain, the message that says “paid” is the payment.",
+    title: "Online payments and instant settlement",
+    lead: "Most payments start as a promise, and the money moves later. On a blockchain, the message that says “paid” is the payment itself.",
     today:
       "US stock trades settle one business day after the trade. Card sales often take a few days to reach the merchant.",
     onChain:
-      "Money and asset change hands in the same transaction, in seconds, at any hour. If one side fails, neither side moves.",
+      "The money and the asset change hands in one transaction, within seconds, at any hour. If one side fails, neither side moves.",
     catch:
-      "Settling every trade instantly means funding every trade up front. Today's netting exists partly to avoid that.",
+      "Settling every trade instantly means funding every trade up front. Netting exists today partly to avoid that.",
   },
   {
     title: "Tokenized financial assets",
-    lead: "Funds, bonds, and private credit can be issued as tokens, with the ownership record and its rules in one place.",
+    lead: "Funds, bonds, and private credit can be issued as tokens that hold the ownership record and the rules together.",
     today:
-      "Transfer agents, custodians, and brokers each keep their own books and spend effort reconciling them.",
+      "Transfer agents, custodians, and brokers each keep their own books, then spend time reconciling them.",
     onChain:
-      "One shared record can enforce who may hold the asset, pay out income, and accept it as collateral around the clock.",
+      "One shared record can enforce who may hold the asset and pay out its income. It can also be posted as collateral at any time of day.",
     catch: "A token is only as good as the legal claim behind it. The issuer still has to honor it.",
   },
   {
-    title: "Fraud-resistant event ticketing",
-    lead: "The use case you can try here. A ticket's authenticity becomes a public fact, not a judgment about a screenshot.",
-    today: "A PDF or barcode can be copied and sold twice, and a buyer finds out at the gate.",
+    title: "Event ticketing",
+    lead: "This is the use case you can try here. Whether a ticket is genuine becomes something you look up instead of something you judge from a screenshot.",
+    today: "A PDF or barcode can be copied and sold twice. The second buyer finds out at the gate.",
     onChain:
       "Each ticket has one current owner that anyone can check, and the organizer can set the resale rules in code.",
     catch:
-      "Venues must scan against the live record, and lost wallets need a recovery plan before this suits every fan.",
+      "Venues have to scan against the live record, and fans who lose a wallet need a way to recover their tickets.",
   },
 ];
 
@@ -41,35 +40,35 @@ const CLOSING = [
   },
   {
     title: "The contract checks the title",
-    body: "It confirms the seller holds the deed token, recorded liens are cleared, and everyone has signed.",
+    body: "It confirms that the seller holds the deed token, recorded liens are cleared, and everyone has signed.",
   },
   {
     title: "Deed and money swap",
-    body: "Both move in one transaction. If any check fails, the buyer's money and the seller's deed stay put.",
+    body: "Both move in one transaction. If any check fails, the buyer keeps the money and the seller keeps the deed.",
   },
 ];
 
 const AUTOMATIONS = [
   {
     title: "Parametric insurance",
-    when: "A verified feed reports a flight three hours late, or a season's rainfall below the agreed level",
-    then: "The policy pays the traveler or farmer at once, with no claim form",
-    body: "The policy names a measurable event and a fixed payout. Nobody has to assess the damage or haggle over the amount.",
-    catch: "The payout follows the data, not the loss. A bad feed or a poor trigger pays the wrong amount.",
+    when: "A verified data feed reports a flight three hours late, or a season's rainfall below the agreed level",
+    then: "The policy pays the traveler or farmer right away, with no claim form",
+    body: "The policy names a measurable event and a fixed payout, so nobody has to assess the damage or argue over the amount.",
+    catch: "The payout follows the data, which may not match the actual loss. A bad feed pays the wrong amount.",
   },
   {
-    title: "Instant royalty splits",
+    title: "Royalty splits",
     when: "A song, patent license, or product sale clears",
-    then: "Every contributor's share lands in the same second: say 50% artist, 30% producer, 20% songwriter",
-    body: "Royalties often arrive months later, through several sets of books. A contract can divide the money as it comes in.",
+    then: "Each contributor is paid in the same second: say 50% to the artist, 30% to the producer, and 20% to the songwriter",
+    body: "Royalties often arrive months late after passing through several sets of books. A contract can divide the money as it comes in.",
     catch: "It can only split money that reaches it. Sales made elsewhere still need honest reporting.",
   },
   {
-    title: "Supply-chain provenance",
+    title: "Supply chain tracking",
     when: "A handbag or a batch of medicine is scanned at each handoff",
     then: "A signed entry joins its history, which the buyer can read from factory to shelf",
-    body: "Counterfeits thrive in the gaps between companies. A shared history that no single party can rewrite makes a gap obvious.",
-    catch: "The chain protects the record, not the box. The tag on the product must be hard to copy or swap.",
+    body: "Counterfeits get in where one company's records stop and the next company's begin. In a shared history that no single party can rewrite, a gap is easy to spot.",
+    catch: "The blockchain protects the record and can't protect the box. The tag on the product has to be hard to copy or swap.",
   },
 ];
 
@@ -80,16 +79,16 @@ export function Outlook() {
         {MARKETS.map((topic) => (
           <article
             key={topic.title}
-            className="grid gap-x-14 gap-y-6 border-t border-line py-12 sm:py-14 lg:grid-cols-12"
+            className="grid gap-x-14 gap-y-5 border-t border-line py-10 sm:py-12 lg:grid-cols-12"
           >
             <h3 className="type-subtitle lg:col-span-4">{topic.title}</h3>
             <div className="lg:col-span-8">
               <p className="max-w-2xl text-lg leading-relaxed text-pretty">{topic.lead}</p>
-              <dl className="mt-7 grid gap-x-10 gap-y-6 text-[15px] leading-relaxed sm:grid-cols-2">
+              <dl className="mt-6 grid gap-x-10 gap-y-5 leading-relaxed sm:grid-cols-2">
                 <Point term="Today">{topic.today}</Point>
                 <Point term="With a smart contract">{topic.onChain}</Point>
               </dl>
-              <Catch className="mt-6 text-muted">{topic.catch}</Catch>
+              <Catch className="mt-5">{topic.catch}</Catch>
             </div>
           </article>
         ))}
@@ -103,15 +102,14 @@ export function Outlook() {
 
 function RealEstate() {
   return (
-    <section aria-labelledby="real-estate" className="band relative overflow-hidden">
-      <div className="rosette -top-52 -right-52 w-[46rem] bg-canvas/12" aria-hidden />
-      <div className="shell relative py-20 sm:py-28">
-        <h3 id="real-estate" className="type-display max-w-4xl">
-          A house deed you never have to doubt
+    <section aria-labelledby="real-estate" className="bg-surface">
+      <div className="shell py-20 sm:py-28">
+        <h3 id="real-estate" className="type-title max-w-2xl">
+          House deeds, and why buyers pay for title insurance
         </h3>
 
-        <div className="mt-12 grid gap-x-14 gap-y-12 sm:mt-16 lg:grid-cols-12">
-          <div className="space-y-5 text-[17px] leading-relaxed text-pretty text-canvas/80 lg:col-span-7">
+        <div className="mt-8 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+          <div className="space-y-5 text-lg leading-relaxed text-pretty text-muted lg:col-span-7">
             <p>
               Proving who owns a home in the United States means searching records spread across
               thousands of county offices. Some are digital, some are scanned paper, and few connect
@@ -119,17 +117,15 @@ function RealEstate() {
               many offices file documents without confirming that the owner signed them.
             </p>
             <p>
-              Buyers cover that uncertainty with title insurance. A smart contract goes after the
-              uncertainty itself. If the deed is an NFT, one token stands for one property, and every
-              sale adds a permanent, public link to its history. Anyone can trace the chain of title
-              in seconds, and nobody can slip a forged link into it.
+              Buyers cover that uncertainty with title insurance. A smart contract could shrink the
+              uncertainty. If the deed is an NFT, one token stands for one property, and every sale
+              adds a permanent public entry to its history. Anyone could trace the chain of title in
+              seconds, and an entry the owner never signed would be rejected.
             </p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="border-t border-canvas/30 pt-4 font-serif text-6xl leading-none tracking-tight sm:text-7xl">
-              $2,000–4,000
-            </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-canvas/75">
+            <p className="text-3xl font-medium tracking-tight sm:text-4xl">$2,000 to $4,000</p>
+            <p className="mt-3 leading-relaxed text-muted">
               Rough cost of title insurance on a $400,000 home, using the commonly quoted 0.5% to 1%
               of the price. Rates vary by state and policy.
             </p>
@@ -138,28 +134,23 @@ function RealEstate() {
 
         <ChainOfTitle />
 
-        <h4 className="type-subtitle mt-16 sm:mt-20">Closing day, run by an escrow contract</h4>
-        <ol className="mt-6 grid gap-x-10 md:grid-cols-3">
-          {CLOSING.map((step, index) => (
-            <li key={step.title} className="border-t border-canvas/25 py-5">
-              <Index value={index + 1} className="text-accent-light" />
-              <p className="mt-3 font-semibold">{step.title}</p>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-pretty text-canvas/75">
-                {step.body}
-              </p>
+        <h4 className="type-subtitle mt-16">How closing day could run through an escrow contract</h4>
+        <ol className="mt-5 grid gap-x-10 md:grid-cols-3">
+          {CLOSING.map((step) => (
+            <li key={step.title} className="border-t border-line py-5">
+              <p className="font-medium">{step.title}</p>
+              <p className="mt-1 leading-relaxed text-pretty text-muted">{step.body}</p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-10 grid gap-x-14 gap-y-6 border-t border-canvas/25 pt-8 text-[15px] leading-relaxed lg:grid-cols-12">
-          <p className="text-pretty lg:col-span-6">
-            <span className="font-semibold">The payoff: </span>
-            <span className="text-canvas/80">
-              less searching, fewer middlemen, and far less risk left to insure. That is where the
-              closing costs come down.
-            </span>
+        <div className="mt-8 grid gap-x-14 gap-y-6 border-t border-line pt-8 lg:grid-cols-2">
+          <p className="leading-relaxed text-pretty text-muted">
+            <span className="font-medium text-ink">The payoff: </span>
+            less searching and less risk left to insure, with fewer people to pay along the way.
+            That is where closing costs would come down.
           </p>
-          <Catch className="text-canvas/80 lg:col-span-6">
+          <Catch>
             The law has to recognize the token as the deed. Each property&apos;s history must be
             checked once before it goes on-chain, and courts need a way to fix theft, inheritance,
             and lost keys.
@@ -174,23 +165,23 @@ function Credentials() {
   return (
     <section
       aria-labelledby="credentials"
-      className="shell grid items-center gap-x-14 gap-y-12 py-20 sm:py-28 lg:grid-cols-12"
+      className="shell grid items-center gap-x-16 gap-y-12 py-20 sm:py-28 lg:grid-cols-2"
     >
-      <div className="lg:col-span-6">
+      <div>
         <h3 id="credentials" className="type-title">
-          Diplomas and credentials that prove themselves
+          Diplomas an employer can check in seconds
         </h3>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty">
-          A university or licensing board issues the credential straight to the graduate&apos;s
-          wallet. An employer checks it in seconds, without waiting on a registrar or taking a
-          résumé at its word.
+        <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">
+          A university or licensing board sends the credential straight to the graduate&apos;s
+          wallet. An employer looks it up without waiting on a registrar or taking a résumé at its
+          word.
         </p>
-        <p className="mt-5 max-w-lg leading-relaxed text-pretty text-muted">
-          TicketPass already has the switch this needs. With transfers turned off, a token cannot
-          move to another wallet, so a degree could not be sold or lent. Nobody but the issuer can
-          create one, and a changed copy would not match the record.
+        <p className="mt-4 leading-relaxed text-pretty text-muted">
+          TicketPass already has the switch this needs. With transfers turned off, a token stays in
+          the wallet it was issued to, so a degree could not be sold or lent. Only the issuer can
+          create one, and an altered copy would not match the record.
         </p>
-        <Catch className="mt-5 max-w-lg text-muted">
+        <Catch className="mt-4">
           Public records last. Grades and personal details should stay off-chain, and a license needs
           a way to be revoked.
         </Catch>
@@ -202,66 +193,64 @@ function Credentials() {
 
 function SampleDiploma() {
   return (
-    <figure className="lg:col-span-6 lg:pl-6">
-      <div className="relative overflow-hidden rounded-[3px] bg-white p-3 shadow-raised lg:rotate-1">
-        <div className="relative overflow-hidden border border-ink/25 px-6 py-10 text-center sm:px-10 sm:py-12">
-          <div className="rosette top-1/2 left-1/2 w-[30rem] -translate-1/2 bg-accent/12" aria-hidden />
+    <figure>
+      <div className="grid place-items-center rounded-2xl bg-surface p-5 sm:p-10">
+        <div className="relative w-full overflow-hidden rounded-xl border border-line bg-white px-6 py-9 shadow-raised sm:px-9">
+          <div className="rosette -top-24 -right-24 w-72 bg-accent/12" aria-hidden />
           <div className="relative">
-            <p className="text-sm">Example State University</p>
-            <p className="mt-5 font-serif text-4xl leading-none tracking-tight sm:text-5xl">
+            <p className="text-sm text-muted">Example State University</p>
+            <p className="mt-6 text-2xl font-medium tracking-tight sm:text-3xl">
               Bachelor of Science
             </p>
-            <p className="mt-3 text-muted">in Finance, with honors</p>
-            <dl className="mx-auto mt-9 grid max-w-sm grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/20 pt-5 text-left text-[13px]">
-              <Field label="Held by" value="0x71C4…9A3e" />
-              <Field label="Issued by" value="0xE5a0…0b41" />
+            <p className="mt-1 text-muted">in Finance, with honors</p>
+            <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-sm">
+              <Field label="Held by" value="0x71C4…9A3e" mono />
+              <Field label="Issued by" value="0xE5a0…0b41" mono />
               <Field label="Transferable" value="No" />
               <Field label="Revoked" value="No" />
             </dl>
           </div>
         </div>
       </div>
-      <figcaption className="mt-5 text-center text-[13px] text-muted">
-        An invented example. No such credential exists.
+      <figcaption className="mt-4 text-sm text-muted">
+        A made-up example. This credential does not exist.
       </figcaption>
     </figure>
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
     <div>
       <dt className="text-muted">{label}</dt>
-      <dd className="mt-0.5 font-mono">{value}</dd>
+      <dd className={`mt-0.5 ${mono ? "font-mono text-[13px]" : ""}`}>{value}</dd>
     </div>
   );
 }
 
-/** Three agreements that boil down to "when this, then that", printed as tear-off slips. */
+/** Three agreements that boil down to "when this, then that". */
 function Automations() {
   return (
-    <section aria-labelledby="automations" className="border-t border-line">
-      <div className="shell py-20 sm:py-28">
+    <section aria-labelledby="automations" className="bg-surface">
+      <div className="shell pt-20 pb-12 sm:pt-28 sm:pb-16">
         <h3 id="automations" className="type-title max-w-2xl">
-          Three more, each a simple “when” and “then”
+          Agreements that come down to one “when” and one “then”
         </h3>
-        <div className="mt-12 grid items-start gap-x-8 gap-y-14 lg:grid-cols-3">
-          {AUTOMATIONS.map((item, index) => (
-            <article key={item.title} className={["", "lg:mt-14", "lg:mt-28"][index]}>
-              <h4 className="type-subtitle">{item.title}</h4>
-              <dl className="mt-5 drop-shadow-[0_10px_18px_rgb(17_19_21/0.1)]">
-                <div className="rounded-t-[3px] bg-white px-5 pt-5 pb-6">
-                  <dt className="font-mono text-xs text-accent">When</dt>
-                  <dd className="mt-1.5 text-[15px] leading-relaxed text-pretty">{item.when}</dd>
-                </div>
-                <div className="receipt-edge bg-white" aria-hidden />
-                <div className="mt-[3px] rounded-[3px] bg-ink px-5 py-5 text-canvas">
-                  <dt className="font-mono text-xs text-accent-light">Then</dt>
-                  <dd className="mt-1.5 text-[15px] leading-relaxed text-pretty">{item.then}</dd>
-                </div>
+        <div className="mt-10 sm:mt-12">
+          {AUTOMATIONS.map((item) => (
+            <article
+              key={item.title}
+              className="grid items-start gap-x-16 gap-y-6 border-t border-line py-10 sm:py-12 lg:grid-cols-2"
+            >
+              <div>
+                <h4 className="type-subtitle">{item.title}</h4>
+                <p className="mt-2 leading-relaxed text-pretty text-muted">{item.body}</p>
+                <Catch className="mt-3">{item.catch}</Catch>
+              </div>
+              <dl className="divide-y divide-line rounded-xl border border-line bg-white px-5 leading-relaxed shadow-raised sm:px-6">
+                <Clause term="When">{item.when}</Clause>
+                <Clause term="Then">{item.then}</Clause>
               </dl>
-              <p className="mt-6 text-[15px] leading-relaxed text-pretty text-muted">{item.body}</p>
-              <Catch className="mt-3 text-muted">{item.catch}</Catch>
             </article>
           ))}
         </div>
@@ -270,20 +259,29 @@ function Automations() {
   );
 }
 
+function Clause({ term, children }: { term: string; children: string }) {
+  return (
+    <div className="grid grid-cols-[3.5rem_1fr] gap-x-3 py-4 sm:py-5">
+      <dt className="font-medium text-accent-hover">{term}</dt>
+      <dd className="text-pretty">{children}</dd>
+    </div>
+  );
+}
+
 function Point({ term, children }: { term: string; children: string }) {
   return (
-    <div className="border-t border-line pt-4">
-      <dt className="font-semibold">{term}</dt>
+    <div>
+      <dt className="font-medium">{term}</dt>
       <dd className="mt-1 text-pretty text-muted">{children}</dd>
     </div>
   );
 }
 
 /** What still stands in the way. Every use case on the page names one. */
-function Catch({ className, children }: { className: string; children: ReactNode }) {
+function Catch({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
-    <p className={`text-[15px] leading-relaxed text-pretty ${className}`}>
-      <span className="font-semibold">The catch: </span>
+    <p className={`max-w-2xl leading-relaxed text-pretty text-muted ${className}`}>
+      <span className="font-medium text-ink">The catch: </span>
       {children}
     </p>
   );

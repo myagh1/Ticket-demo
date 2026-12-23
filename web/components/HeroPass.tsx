@@ -2,7 +2,6 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { BadgeCheck, RotateCw } from "lucide-react";
-
 import { useState, type PointerEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useReadContract } from "wagmi";
@@ -67,21 +66,21 @@ export function HeroPass() {
               <TicketStub event={EVENTS[0]} />
             </div>
             <div
-              className={`${face} rounded-lg bg-white shadow-raised [transform:rotateY(180deg)]`}
+              className={`${face} rounded-2xl bg-white shadow-raised [transform:rotateY(180deg)]`}
               inert={!flipped}
             >
               <div className="flex h-full items-center gap-5 p-5 sm:gap-10 sm:p-10">
                 <dl className="min-w-0 flex-1 space-y-1.5 text-[13px] sm:space-y-2.5 sm:text-sm">
                   <div
-                    className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${verified ? "bg-emerald-50 text-emerald-700" : "bg-ink/5 text-muted"}`}
+                    className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${verified ? "bg-emerald-50 text-emerald-700" : "bg-surface text-muted"}`}
                   >
                     <BadgeCheck className="size-3.5" aria-hidden />
-                    {verified ? "Verified on-chain" : "Checking contract…"}
+                    {verified ? "Found on the contract" : "Checking contract…"}
                   </div>
                   <Row label="Token ID" value="#1" />
                   <Row label="Standard" value="ERC-1155" />
-                  <Row label="Network" value={network ? NETWORKS[network].label : "—"} />
-                  <Row label="Contract" value={address ? shortHex(address) : "—"} />
+                  <Row label="Network" value={network ? NETWORKS[network].label : "Checking…"} />
+                  <Row label="Contract" value={address ? shortHex(address) : "Checking…"} />
                   {network && address && (
                     <div onClick={(event) => event.stopPropagation()}>
                       <ExplorerLink href={contractUrl(network, address)}>View on BaseScan</ExplorerLink>
@@ -97,7 +96,7 @@ export function HeroPass() {
                       title="QR code linking to this token on BaseScan"
                     />
                   ) : (
-                    <div className="size-24 bg-ink/5 sm:size-40" />
+                    <div className="size-24 bg-surface sm:size-40" />
                   )}
                 </div>
               </div>
@@ -109,13 +108,13 @@ export function HeroPass() {
         type="button"
         onClick={() => setFlipped((value) => !value)}
         aria-pressed={flipped}
-        className="group mx-auto mt-5 flex items-center gap-2 text-sm text-canvas/75 transition-colors hover:text-canvas focus-visible:outline-canvas"
+        className="group mx-auto mt-5 flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
       >
         <RotateCw
           className="size-4 transition-transform duration-300 group-hover:rotate-90"
           aria-hidden
         />
-        {flipped ? "Show the front" : "Flip to see on-chain details"}
+        {flipped ? "Show the front" : "Flip for the contract details"}
       </button>
     </div>
   );

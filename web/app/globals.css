@@ -1,57 +1,47 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #f7f5f0;
-  --color-ink: #111315;
-  --color-muted: #5f5c55;
-  --color-line: #dcd7cb;
-  --color-accent: #2141c6;
-  --color-accent-hover: #1a349e;
-  --color-accent-soft: #e8ecfb;
-  /* The accent, lightened to stay legible on charcoal. */
-  --color-accent-light: #a9b9ff;
-  --font-serif: var(--font-instrument-serif);
-  --font-sans: var(--font-jakarta);
+  --color-surface: #f7f8fa;
+  --color-ink: #181d27;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --color-accent: #5266eb;
+  --color-accent-hover: #4355d6;
+  --color-accent-soft: #eef0fd;
+  --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-plex-mono);
-  --shadow-raised: 0 1px 2px rgb(17 19 21 / 0.06), 0 18px 40px -18px rgb(17 19 21 / 0.22);
+  --shadow-raised: 0 1px 2px rgb(24 29 39 / 0.05), 0 14px 32px -14px rgb(24 29 39 / 0.16);
 }
 
-/* Type scale. The serif carries headings; everything read at length is sans. */
+/* Type scale. One family throughout; size and weight do the work. */
 @utility type-display {
-  font-family: var(--font-serif);
-  font-size: clamp(3.25rem, 7.6vw, 6.25rem);
-  line-height: 0.94;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
-}
-
-@utility type-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
-  line-height: 1;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.06;
   letter-spacing: -0.016em;
   text-wrap: balance;
 }
 
-@utility type-subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.625rem, 2.4vw, 2rem);
-  line-height: 1.12;
-  letter-spacing: -0.008em;
+@utility type-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-/* Index numbers such as 01 and 02. */
-@utility type-index {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+@utility type-subtitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
 /* The centered page column. Backgrounds go on its parent so they can run edge to edge. */
 @utility shell {
   width: 100%;
-  max-width: 78rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 
@@ -60,17 +50,12 @@
   }
 }
 
-/* A charcoal section, with focus rings that stay visible on it. */
-@utility band {
-  background: var(--color-ink);
-  color: var(--color-canvas);
-
-  & :focus-visible {
-    outline-color: var(--color-canvas);
-  }
+/* The blue-gray wash behind the home page hero. No other section uses a gradient. */
+@utility hero-wash {
+  background: linear-gradient(180deg, #e9edf7 0%, #f3f5fb 50%, #fff 100%);
 }
 
-/* Banknote-style engraving. Set the size, position, and a faint background color where it is used. */
+/* Banknote-style engraving, printed on tickets and the sample diploma. */
 @utility rosette {
   mask: url("/rosette.svg") center / contain no-repeat;
   pointer-events: none;
@@ -84,12 +69,6 @@
     radial-gradient(circle at var(--cut) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)),
     radial-gradient(circle at var(--cut) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px));
   mask-composite: intersect;
-}
-
-/* The torn lower edge of a paper receipt. */
-@utility receipt-edge {
-  height: 7px;
-  mask: radial-gradient(circle at 50% 100%, #0000 4.5px, #000 5px) 0 0 / 14px 7px repeat-x;
 }
 
 :root {
@@ -107,10 +86,8 @@ html {
 }
 
 body {
-  background: var(--color-canvas);
+  background: #fff;
   color: var(--color-ink);
-  /* Jakarta's word space is narrow at text sizes. */
-  word-spacing: 0.05em;
 }
 
 :focus-visible {
@@ -119,6 +96,6 @@ body {
 }
 
 ::selection {
-  background: #cfd8fb;
+  background: #d9defb;
   color: var(--color-ink);
 }

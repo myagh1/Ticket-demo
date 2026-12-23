@@ -5,8 +5,6 @@ import { useRef, useState, type KeyboardEvent } from "react";
 
 import { secondaryButton } from "@/components/buttons";
 import { LifecycleDiagram } from "@/components/contracts/LifecycleDiagram";
-import { Index } from "@/components/layout";
-
 
 type Stage = {
   /** Fits a narrow tab. */
@@ -21,42 +19,42 @@ type Stage = {
 const STAGES: readonly Stage[] = [
   {
     short: "Wallet",
-    label: "Visitor wallet",
-    role: "Supplies the address that will own the ticket. Minting asks for no signature and no payment, so connecting is all a visitor does.",
-    latency: "Set by the visitor",
-    gasPayer: "Nobody. No transaction yet",
-    location: "Visitor's browser",
+    label: "Your wallet",
+    role: "This is where the ticket will end up. The site only needs the address, so you never sign or pay for anything here.",
+    latency: "Up to you",
+    gasPayer: "Nobody, there is no transaction yet",
+    location: "Your browser",
   },
   {
-    short: "Guardrails",
+    short: "Checks",
     label: "Turnstile and Redis",
-    role: "Cloudflare Turnstile filters out bots. Redis then enforces rolling 24-hour limits per wallet and per IP address, and a lifetime cap on sponsored mints. Once the cap is reached, mints move to a free test network.",
+    role: "Free tickets attract bots, so Cloudflare Turnstile checks that you are a person. Redis then counts mints per wallet and per IP address over the last 24 hours. It also tracks a total budget. Once that is used up, mints move to a free test network.",
     latency: "Under a second",
-    gasPayer: "Nobody. This runs off-chain",
+    gasPayer: "Nobody, this runs off-chain",
     location: "Web server",
   },
   {
     short: "Relayer",
     label: "Sponsored relayer",
-    role: "A wallet run by this site, and the reason a mint is free. It rehearses the transaction first, so one that would fail is never paid for. Then it signs and sends the real one.",
+    role: "This is a wallet the site controls, and it is why your mint is free. It simulates the transaction first to avoid paying for one that would fail. Then it signs and sends it.",
     latency: "About a second",
-    gasPayer: "Relayer, on the visitor's behalf",
+    gasPayer: "The relayer, on your behalf",
     location: "Web server, then the Base network",
   },
   {
     short: "Contract",
     label: "TicketPass.sol on Base",
-    role: "Checks that the sender is allowed to mint and that tickets remain, then records the new owner. If either check fails, the whole transaction is undone.",
+    role: "The contract checks that the sender is allowed to mint and that tickets are left, then records you as the owner. If either check fails, the whole transaction is undone.",
     latency: "About 2 seconds, one Base block",
-    gasPayer: "Relayer. The fee is charged here",
+    gasPayer: "The relayer, and the fee is charged here",
     location: "Base, an Ethereum layer 2",
   },
   {
     short: "Ownership",
     label: "Ownership and QR",
-    role: "The ticket now sits in the visitor's wallet. The QR code states who owns it, and anyone can check that claim against the public record without asking us.",
+    role: "The ticket is now in your wallet. Its QR code says who owns it, and anyone can compare that with the public record without asking this site.",
     latency: "Under a second to read",
-    gasPayer: "Nobody to verify. The holder to transfer",
+    gasPayer: "Free to check. You pay to transfer",
     location: "Base, read from any device",
   },
 ];
@@ -82,7 +80,7 @@ export function Lifecycle() {
   }
 
   return (
-    <div className="rounded-[3px] bg-white shadow-raised">
+    <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-raised">
       <div
         role="tablist"
         aria-label="Stages of a mint"
@@ -102,9 +100,8 @@ export function Lifecycle() {
             aria-selected={index === active}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
-            className="-mb-px flex flex-col gap-0.5 border-b-2 border-b-transparent px-1.5 py-3 text-left text-[10.5px] font-medium text-muted transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-selected:border-b-accent aria-selected:text-ink sm:px-5 sm:py-4 sm:text-sm"
+            className="-mb-px border-b-2 border-b-transparent px-1 py-3.5 text-center text-[11px] font-medium text-muted transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-selected:border-b-accent aria-selected:text-ink sm:px-5 sm:py-4 sm:text-sm"
           >
-            <Index value={index + 1} className={index === active ? "text-accent" : ""} />
             {short}
           </button>
         ))}
@@ -120,13 +117,13 @@ export function Lifecycle() {
             role="tabpanel"
             id="stage-panel"
             aria-labelledby={`stage-tab-${active}`}
-            className="min-h-[30rem] sm:min-h-[23rem] lg:min-h-[32rem]"
+            className="min-h-[27rem] sm:min-h-[20rem] lg:min-h-[28rem]"
           >
             <h3 className="type-subtitle">{stage.label}</h3>
             <dl className="mt-4 text-sm">
               <dt className="sr-only">Role</dt>
-              <dd className="text-[15px] leading-relaxed text-pretty text-muted">{stage.role}</dd>
-              <Fact label="Typical latency" value={stage.latency} first />
+              <dd className="text-base leading-relaxed text-pretty text-muted">{stage.role}</dd>
+              <Fact label="Typical time" value={stage.latency} first />
               <Fact label="Who pays gas" value={stage.gasPayer} />
               <Fact label="Where it runs" value={stage.location} />
             </dl>

@@ -11,11 +11,11 @@ const spring = { type: "spring", stiffness: 170, damping: 24 } as const;
 
 function Box({ at, size, active }: { at: Point3; size: Point3; active: boolean }) {
   const faces = boxFaces(at, size);
-  const edge = active ? "stroke-accent" : "stroke-[#bdb7a9]";
+  const edge = active ? "stroke-accent" : "stroke-[#bfc6d3]";
   return (
     <g className={`transition-colors duration-300 ${edge}`} strokeLinejoin="round">
-      <polygon points={faces.left} className={active ? "fill-[#b9cbf9]" : "fill-[#ebe7dd]"} />
-      <polygon points={faces.right} className={active ? "fill-[#8eabf4]" : "fill-[#d9d3c5]"} />
+      <polygon points={faces.left} className={active ? "fill-[#c5ccf9]" : "fill-[#eef1f5]"} />
+      <polygon points={faces.right} className={active ? "fill-[#9ca9f4]" : "fill-[#dde2ea]"} />
       <polygon points={faces.top} className={active ? "fill-accent-soft" : "fill-white"} />
     </g>
   );
@@ -28,10 +28,10 @@ function Coin({ at, active }: { at: Point3; active: boolean }) {
   const ry = 22.5;
   const height = 9;
   return (
-    <g className={active ? "stroke-accent" : "stroke-[#bdb7a9]"}>
+    <g className={active ? "stroke-accent" : "stroke-[#bfc6d3]"}>
       <path
         d={`M${cx - rx} ${cy - height}v${height}a${rx} ${ry} 0 0 0 ${rx * 2} 0v${-height}z`}
-        className={active ? "fill-[#a5bcf7]" : "fill-[#e2ddd1]"}
+        className={active ? "fill-[#b0baf6]" : "fill-[#e5e9ef]"}
       />
       <ellipse
         cx={cx}
@@ -105,7 +105,7 @@ function QrPlate({ active }: { active: boolean }) {
             <polygon
               key={`${i}-${j}`}
               points={polygon([x, y, z], [x + cell, y, z], [x + cell, y + cell, z], [x, y + cell, z])}
-              className={active ? "fill-accent" : "fill-[#8d8778]"}
+              className={active ? "fill-accent" : "fill-[#8a94a6]"}
             />
           );
         }),
@@ -144,7 +144,7 @@ export function LifecycleDiagram({
           <polygon
             key={label}
             points={track}
-            className={`transition-colors duration-500 ${index < active ? "fill-accent" : "fill-[#d3cdbe]"}`}
+            className={`transition-colors duration-500 ${index < active ? "fill-accent" : "fill-[#d5dae3]"}`}
           />
         );
       })}
@@ -171,7 +171,7 @@ export function LifecycleDiagram({
             <text
               x={72}
               y={14}
-              className={`hidden text-[17px] transition-colors sm:block ${isActive ? "fill-ink font-semibold" : "fill-muted font-medium group-hover:fill-ink"}`}
+              className={`hidden text-[17px] transition-colors sm:block ${isActive ? "fill-ink font-medium" : "fill-muted group-hover:fill-ink"}`}
             >
               {label}
             </text>

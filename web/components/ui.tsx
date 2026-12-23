@@ -11,7 +11,7 @@ export function ExplorerLink({ href, children }: { href: string; children: React
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1 text-accent-hover underline-offset-4 hover:underline"
     >
       {children}
       <ExternalLink className="size-3.5 shrink-0" aria-hidden />

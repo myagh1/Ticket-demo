@@ -10,8 +10,8 @@ import { NETWORKS } from "@/lib/networks";
 const LINKS = [
   { href: "/", label: "Overview" },
   { href: "/mint", label: "Mint" },
-  { href: "/smart-contracts", label: "Smart Contracts" },
-  { href: "/tickets", label: "My Tickets" },
+  { href: "/smart-contracts", label: "Smart contracts" },
+  { href: "/tickets", label: "My tickets" },
 ] as const;
 
 /** A ticket with its stub torn a little loose. The stub lifts away on hover. */
@@ -20,11 +20,11 @@ function Mark() {
     <svg viewBox="0 0 30 20" className="h-5 w-[1.875rem] overflow-visible" aria-hidden>
       <path
         d="M1 0h14.5a3 3 0 0 0 3 3v14a3 3 0 0 0-3 3H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"
-        className="fill-ink"
+        className="fill-accent"
       />
       <path
         d="M23.5 0H29a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1h-5.5a3 3 0 0 0-3-3V3a3 3 0 0 0 3-3z"
-        className="origin-bottom-left fill-accent transition-transform duration-300 [transform-box:fill-box] group-hover:rotate-12"
+        className="origin-bottom-left fill-[#aab5f6] transition-transform duration-300 [transform-box:fill-box] group-hover:rotate-12"
       />
     </svg>
   );
@@ -35,9 +35,9 @@ export function Nav() {
   const { data } = useStatus();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
       <nav className="shell flex flex-wrap items-center gap-x-5 md:h-[4.5rem] md:flex-nowrap lg:gap-x-8">
-        <Link href="/" className="group flex h-14 items-center gap-2.5 font-serif text-[1.625rem] leading-none tracking-tight">
+        <Link href="/" className="group flex h-14 items-center gap-2.5 text-lg font-semibold tracking-tight">
           <Mark />
           TicketPass
         </Link>
@@ -66,6 +66,7 @@ export function Nav() {
         )}
         <div className={`order-2 ml-auto shrink-0 whitespace-nowrap md:order-none ${data ? "lg:ml-0" : ""}`}>
           <ConnectButton
+            label="Connect wallet"
             showBalance={false}
             chainStatus={{ smallScreen: "none", largeScreen: "icon" }}
             accountStatus="address"

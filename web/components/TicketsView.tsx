@@ -55,7 +55,7 @@ export function TicketsView() {
 
   if (!owner) {
     return (
-      <EmptyState title="Connect your wallet" body="Your tickets live in your wallet, not with us.">
+      <EmptyState title="Connect your wallet" body="Tickets are stored under your wallet address, so that is how this page finds them.">
         <button type="button" onClick={openConnectModal} className={primaryButton}>
           Connect wallet
         </button>
@@ -78,14 +78,14 @@ export function TicketsView() {
   let content: ReactNode;
   if (statusFailed || balances.isError) {
     content = (
-      <EmptyState title="Couldn't read your tickets" body="The network didn't respond.">
+      <EmptyState title="Couldn't read your tickets" body="The network did not respond. Your tickets are safe, so try again in a moment.">
         <button type="button" onClick={() => balances.refetch()} className={secondaryButton}>
           Try again
         </button>
       </EmptyState>
     );
   } else if (!quantities || !network || !contract) {
-    content = <p className="shell py-20 text-sm text-muted">Reading your balances…</p>;
+    content = <p className="shell py-20 text-sm text-muted">Looking up your tickets…</p>;
   } else if (owned.length === 0) {
     content = (
       <EmptyState
@@ -93,7 +93,7 @@ export function TicketsView() {
         body={`This wallet holds no tickets on ${NETWORKS[network].label}.`}
       >
         <Link href="/mint" className={primaryButton}>
-          Mint a Free Ticket
+          Mint a free ticket
         </Link>
       </EmptyState>
     );
@@ -107,15 +107,15 @@ export function TicketsView() {
               key={event.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="grid items-center gap-x-14 gap-y-8 border-line py-12 not-first:border-t sm:py-16 lg:grid-cols-12"
+              className="grid items-center gap-x-14 gap-y-8 border-line py-10 first:pt-0 not-first:border-t sm:py-14 lg:grid-cols-12"
             >
-              <div className="transition-transform duration-300 ease-out hover:-rotate-1 lg:col-span-7">
+              <div className="lg:col-span-7">
                 <TicketStub event={event} />
               </div>
               <div className="flex flex-col lg:col-span-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="type-title">{event.name}</h2>
-                  <span className="font-mono">×{quantity.toString()}</span>
+                  <span className="text-muted tabular-nums">×{quantity.toString()}</span>
                 </div>
                 <div className="mt-5 flex items-center justify-between border-y border-line py-3 text-sm">
                   <span className="font-mono text-xs text-muted">
@@ -129,7 +129,7 @@ export function TicketsView() {
                     onClick={() => setModal({ kind: "verify", event })}
                     className={secondaryButton}
                   >
-                    <QrCode className="size-4" aria-hidden /> Verify / QR
+                    <QrCode className="size-4" aria-hidden /> Show QR code
                   </button>
                   <button
                     type="button"
@@ -175,7 +175,7 @@ export function TicketsView() {
         <div
           role="group"
           aria-label="Network"
-          className="shell flex gap-6 border-b border-line text-sm font-medium"
+          className="shell mb-10 flex gap-2 text-sm font-medium"
         >
           {(["base", "base-sepolia"] as const).map((name) => (
             <button
@@ -186,7 +186,7 @@ export function TicketsView() {
                 setPicked(name);
                 setModal(null);
               }}
-              className="-mb-px h-12 border-b-2 border-transparent text-muted transition-colors hover:text-ink aria-pressed:border-accent aria-pressed:text-ink"
+              className="h-9 rounded-full px-4 text-muted transition-colors hover:text-ink aria-pressed:bg-accent-soft aria-pressed:text-accent-hover"
             >
               {NETWORKS[name].label}
             </button>
@@ -202,7 +202,6 @@ export function TicketsView() {
   );
 }
 
-
 function EmptyState({
   title,
   body,
@@ -213,7 +212,7 @@ function EmptyState({
   children: ReactNode;
 }) {
   return (
-    <div className="shell grid gap-x-14 gap-y-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center">
+    <div className="shell grid gap-x-14 gap-y-10 pb-20 sm:pb-28 lg:grid-cols-12 lg:items-center">
       <div className="lg:order-2 lg:col-span-5">
         <h2 className="type-title">{title}</h2>
         <p className="mt-3 text-muted">{body}</p>
@@ -221,13 +220,13 @@ function EmptyState({
       </div>
       {/* The outline of a ticket, waiting to be filled. */}
       <div
-        className="ticket-cut flex aspect-[2/1] overflow-hidden rounded-lg bg-ink/[0.055] [--cut:76%] [--notch:1rem] lg:col-span-7"
+        className="ticket-cut flex aspect-[2/1] overflow-hidden rounded-2xl bg-surface [--cut:76%] [--notch:1rem] lg:col-span-7"
         aria-hidden
       >
         <div className="relative w-[76%] overflow-hidden">
-          <div className="rosette -right-1/4 -bottom-1/2 w-3/4 bg-ink/15" />
+          <div className="rosette -right-1/4 -bottom-1/2 w-3/4 bg-[#dfe3ea]" />
         </div>
-        <div className="flex-1 border-l-2 border-dashed border-canvas bg-ink/[0.05]" />
+        <div className="flex-1 border-l-2 border-dashed border-white bg-[#eef0f4]" />
       </div>
     </div>
   );
