@@ -25,18 +25,38 @@ function isRejection(error: unknown): boolean {
   return false;
 }
 
-/** Coinbase Wallet and WalletConnect can't add ERC-1155 tickets, nor can a plain mobile browser. */
+/** WalletConnect can't add ERC-1155 tickets, nor can a mobile browser with no injected wallet. */
 function canWatchAsset({ id, type }: Connector): boolean {
-  const name = id.toLowerCase();
-  if (name.includes("coinbase") || name.includes("walletconnect") || type === "walletConnect") {
-    return false;
-  }
+  if (type === "walletConnect" || id.toLowerCase().includes("walletconnect")) return false;
   return !isMobileBrowser() || "ethereum" in window;
+}
+
+/** What a visitor needs to import the ticket by hand. */
+function ImportDetails({ contract, tokenId }: { contract: string; tokenId: number }) {
+  return (
+    <>
+      <dl className="space-y-2">
+        <div>
+          <dt>Contract address</dt>
+          <dd className="font-mono text-xs break-all text-ink">{contract}</dd>
+        </div>
+        <div>
+          <dt>Token ID</dt>
+          <dd className="font-mono text-xs text-ink">{tokenId}</dd>
+        </div>
+      </dl>
+      <div className="flex flex-wrap gap-2">
+        <CopyButton value={contract} label="Copy address" />
+        <CopyButton value={String(tokenId)} label="Copy ID" />
+      </div>
+    </>
+  );
 }
 
 /**
  * Asks the connected wallet to display a ticket (EIP-747). Support for ERC-1155 varies, so any
  * failure other than a dismissed prompt falls back to details the visitor can enter by hand.
+ * Mobile visitors whose connection can't take the request get those details in a toggle.
  */
 export function AddToWalletButton({ network, tokenId }: { network: NetworkName; tokenId: number }) {
   const [state, setState] = useState<State>("idle");
@@ -44,12 +64,29 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
   const { switchChainAsync } = useSwitchChain();
   const contract = useStatus().data?.contracts[network];
 
-  if (!contract || status !== "connected" || !connector || !canWatchAsset(connector)) {
-    return null;
-  }
+  if (!contract || status !== "connected" || !connector) return null;
+  // Coinbase Wallet finds Base NFTs on its own.
+  if (connector.id.toLowerCase().includes("coinbase")) return null;
 
   const { chain, label } = NETWORKS[network];
   const busy = state === "switching" || state === "adding";
+
+  if (!canWatchAsset(connector)) {
+    if (!isMobileBrowser()) return null;
+    return (
+      <details className="w-full rounded-lg border border-line bg-white text-sm text-muted">
+        <summary className="cursor-pointer px-4 py-2.5 font-medium text-ink">
+          Import manually in MetaMask
+        </summary>
+        <div className="space-y-2 border-t border-line p-3">
+          <p>
+            In MetaMask, choose Import NFT on <span className="text-ink">{label}</span> and enter:
+          </p>
+          <ImportDetails contract={contract} tokenId={tokenId} />
+        </div>
+      </details>
+    );
+  }
 
   async function add() {
     if (!connector || !contract) return;
@@ -110,20 +147,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
               Your wallet couldn&apos;t add it automatically. In your wallet, choose Import NFT on{" "}
               {label} and enter:
             </p>
-            <dl className="space-y-2">
-              <div>
-                <dt>Contract address</dt>
-                <dd className="font-mono text-xs break-all text-ink">{contract}</dd>
-              </div>
-              <div>
-                <dt>Token ID</dt>
-                <dd className="font-mono text-xs text-ink">{tokenId}</dd>
-              </div>
-            </dl>
-            <div className="flex flex-wrap gap-2">
-              <CopyButton value={contract} label="Copy address" />
-              <CopyButton value={String(tokenId)} label="Copy ID" />
-            </div>
+            <ImportDetails contract={contract} tokenId={tokenId} />
           </div>
         )}
       </div>
