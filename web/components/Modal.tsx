@@ -32,16 +32,16 @@ export function Modal({
         onClose();
       }}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] bg-transparent p-0 text-ink backdrop:bg-ink/40"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] bg-transparent p-0 text-ink backdrop:bg-ink/60"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="rounded-lg border border-line bg-white p-6"
+        className="rounded-[3px] bg-white p-6 shadow-raised"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="type-heading">
+          <h2 id={titleId} className="type-subtitle">
             {title}
           </h2>
           <button

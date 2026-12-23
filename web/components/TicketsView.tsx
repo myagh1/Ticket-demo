@@ -2,8 +2,7 @@
 
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
-import { QrCode, Send, Ticket } from "lucide-react";
-import Image from "next/image";
+import { QrCode, Send } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -11,10 +10,11 @@ import type { Address } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 
 import { AddToWalletButton } from "@/components/AddToWalletButton";
-import { gutter } from "@/components/layout";
+import { primaryButton, secondaryButton } from "@/components/buttons";
 import { MobileMetaMaskLink } from "@/components/MobileMetaMaskLink";
+import { TicketStub } from "@/components/TicketStub";
 import { TransferModal } from "@/components/TransferModal";
-import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
+import { ExplorerLink } from "@/components/ui";
 import { VerifyModal } from "@/components/VerifyModal";
 import { useStatus } from "@/hooks/useStatus";
 import { EVENTS, type TicketEvent } from "@/lib/events";
@@ -85,7 +85,7 @@ export function TicketsView() {
       </EmptyState>
     );
   } else if (!quantities || !network || !contract) {
-    content = <p className={`py-16 text-sm text-muted ${gutter}`}>Reading your balances…</p>;
+    content = <p className="shell py-20 text-sm text-muted">Reading your balances…</p>;
   } else if (owned.length === 0) {
     content = (
       <EmptyState
@@ -99,7 +99,7 @@ export function TicketsView() {
     );
   } else {
     content = (
-      <ul className={`grid gap-6 py-10 md:grid-cols-2 lg:grid-cols-3 ${gutter}`}>
+      <ul className="shell pb-20 sm:pb-28">
         {owned.map(({ event, quantity }) => {
           const openseaUrl = openseaItemUrl(network, contract, event.id);
           return (
@@ -107,32 +107,17 @@ export function TicketsView() {
               key={event.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col overflow-hidden rounded-lg border border-line bg-white"
+              className="grid items-center gap-x-14 gap-y-8 border-line py-12 not-first:border-t sm:py-16 lg:grid-cols-12"
             >
-              <Image
-                src={event.image}
-                alt={`${event.name} ${event.pass}`}
-                width={1200}
-                height={630}
-                sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-                className="border-b border-line"
-              />
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="type-heading">{event.name}</h2>
-                    <p className="text-sm">{event.subtitle}</p>
-                  </div>
-                  <span className="font-mono text-sm">×{quantity.toString()}</span>
+              <div className="transition-transform duration-300 ease-out hover:-rotate-1 lg:col-span-7">
+                <TicketStub event={event} />
+              </div>
+              <div className="flex flex-col lg:col-span-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className="type-title">{event.name}</h2>
+                  <span className="font-mono">×{quantity.toString()}</span>
                 </div>
-                <dl className="mt-4 divide-y divide-line border-y border-line text-[13px]">
-                  <DetailRow label="Pass" value={event.pass} />
-                  <DetailRow label="Date" value={event.date} />
-                  <DetailRow label="Venue" value={event.venue} />
-                  <DetailRow label="Entry" value={event.entry} />
-                  <DetailRow label="Access" value={event.access} />
-                </dl>
-                <div className="mt-4 flex items-center justify-between text-sm">
+                <div className="mt-5 flex items-center justify-between border-y border-line py-3 text-sm">
                   <span className="font-mono text-xs text-muted">
                     #{event.id} · {event.serial}
                   </span>
@@ -190,7 +175,7 @@ export function TicketsView() {
         <div
           role="group"
           aria-label="Network"
-          className={`flex gap-6 border-b border-line text-sm ${gutter}`}
+          className="shell flex gap-6 border-b border-line text-sm font-medium"
         >
           {(["base", "base-sepolia"] as const).map((name) => (
             <button
@@ -201,7 +186,7 @@ export function TicketsView() {
                 setPicked(name);
                 setModal(null);
               }}
-              className="-mb-px h-12 border-b-2 border-transparent text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink"
+              className="-mb-px h-12 border-b-2 border-transparent text-muted transition-colors hover:text-ink aria-pressed:border-accent aria-pressed:text-ink"
             >
               {NETWORKS[name].label}
             </button>
@@ -217,14 +202,6 @@ export function TicketsView() {
   );
 }
 
-function DetailRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-4 py-2">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
-  );
-}
 
 function EmptyState({
   title,
@@ -236,7 +213,7 @@ function EmptyState({
   children: ReactNode;
 }) {
   return (
-    <div className={`grid gap-x-12 gap-y-10 py-14 sm:py-20 lg:grid-cols-12 lg:items-center ${gutter}`}>
+    <div className="shell grid gap-x-14 gap-y-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center">
       <div className="lg:order-2 lg:col-span-5">
         <h2 className="type-title">{title}</h2>
         <p className="mt-3 text-muted">{body}</p>
@@ -244,13 +221,13 @@ function EmptyState({
       </div>
       {/* The outline of a ticket, waiting to be filled. */}
       <div
-        className="flex aspect-[2/1] max-h-72 rounded-lg border border-dashed border-ink/20 lg:col-span-7"
+        className="ticket-cut flex aspect-[2/1] overflow-hidden rounded-lg bg-ink/[0.055] [--cut:76%] [--notch:1rem] lg:col-span-7"
         aria-hidden
       >
-        <div className="flex flex-1 items-center justify-center">
-          <Ticket className="size-7 text-ink/25" strokeWidth={1.5} />
+        <div className="relative w-[76%] overflow-hidden">
+          <div className="rosette -right-1/4 -bottom-1/2 w-3/4 bg-ink/15" />
         </div>
-        <div className="w-1/4 border-l border-dashed border-ink/20" />
+        <div className="flex-1 border-l-2 border-dashed border-canvas bg-ink/[0.05]" />
       </div>
     </div>
   );

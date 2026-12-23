@@ -4,7 +4,8 @@ import { Check, Loader2, Wallet } from "lucide-react";
 import { useState } from "react";
 import { useAccount, useSwitchChain, type Connector } from "wagmi";
 
-import { CopyButton, secondaryButton } from "@/components/ui";
+import { secondaryButton } from "@/components/buttons";
+import { CopyButton } from "@/components/ui";
 import { useStatus } from "@/hooks/useStatus";
 import { isMobileBrowser } from "@/lib/device";
 import { NETWORKS } from "@/lib/networks";
@@ -74,7 +75,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
   if (!canWatchAsset(connector)) {
     if (!isMobileBrowser()) return null;
     return (
-      <details className="w-full rounded-md border border-line bg-white text-sm text-muted">
+      <details className="w-full rounded-[3px] border border-line bg-white text-sm text-muted">
         <summary className="cursor-pointer px-4 py-2.5 font-medium text-ink">
           Import manually in MetaMask
         </summary>
@@ -142,7 +143,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
           <p className="mt-2">Switch your wallet to {label}, then try again.</p>
         )}
         {state === "manual" && (
-          <div className="mt-2 space-y-2 rounded-md border border-line bg-canvas p-3">
+          <div className="mt-2 space-y-2 rounded-[3px] border border-line bg-canvas p-3">
             <p>
               Your wallet couldn&apos;t add it automatically. In your wallet, choose Import NFT on{" "}
               {label} and enter:

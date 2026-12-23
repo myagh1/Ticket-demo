@@ -13,8 +13,9 @@ import {
 } from "viem";
 import { useAccount, usePublicClient, useSwitchChain, useWriteContract } from "wagmi";
 
+import { primaryButton } from "@/components/buttons";
 import { Modal } from "@/components/Modal";
-import { ExplorerLink, primaryButton } from "@/components/ui";
+import { ExplorerLink } from "@/components/ui";
 import type { TicketModalProps } from "@/components/VerifyModal";
 import { NETWORKS, txUrl } from "@/lib/networks";
 import { ticketPassAbi } from "@/lib/ticketPassAbi";
@@ -124,7 +125,7 @@ export function TransferModal({
               placeholder="0x…"
               autoComplete="off"
               spellCheck={false}
-              className="mt-1.5 w-full rounded-md border border-line px-3 py-2 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+              className="mt-1.5 w-full rounded-[3px] border border-ink/20 px-3 py-2.5 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
             />
           </label>
           {to && !valid && (

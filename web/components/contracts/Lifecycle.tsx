@@ -3,9 +3,10 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 
+import { secondaryButton } from "@/components/buttons";
 import { LifecycleDiagram } from "@/components/contracts/LifecycleDiagram";
-import { gutter } from "@/components/layout";
-import { secondaryButton } from "@/components/ui";
+import { Index } from "@/components/layout";
+
 
 type Stage = {
   /** Fits a narrow tab. */
@@ -81,7 +82,7 @@ export function Lifecycle() {
   }
 
   return (
-    <div className="border-t border-line">
+    <div className="rounded-[3px] bg-white shadow-raised">
       <div
         role="tablist"
         aria-label="Stages of a mint"
@@ -101,9 +102,9 @@ export function Lifecycle() {
             aria-selected={index === active}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
-            className="-mb-px flex flex-col items-center gap-0.5 border-b-2 border-b-transparent py-3 text-[11px] text-muted transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-selected:border-b-accent aria-selected:bg-white aria-selected:text-ink sm:flex-row sm:justify-center sm:gap-2 sm:py-4 sm:text-sm sm:font-medium"
+            className="-mb-px flex flex-col gap-0.5 border-b-2 border-b-transparent px-1.5 py-3 text-left text-[10.5px] font-medium text-muted transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-selected:border-b-accent aria-selected:text-ink sm:px-5 sm:py-4 sm:text-sm"
           >
-            <span className="tabular-nums">{index + 1}</span>
+            <Index value={index + 1} className={index === active ? "text-accent" : ""} />
             {short}
           </button>
         ))}
@@ -114,16 +115,14 @@ export function Lifecycle() {
           <LifecycleDiagram labels={LABELS} active={active} onSelect={setActive} />
         </div>
 
-        <div
-          className={`flex flex-col border-t border-line bg-white py-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:!px-8 ${gutter}`}
-        >
+        <div className="flex flex-col border-t border-line px-5 py-8 sm:px-8 lg:col-span-4 lg:border-t-0 lg:border-l">
           <div
             role="tabpanel"
             id="stage-panel"
             aria-labelledby={`stage-tab-${active}`}
-            className="min-h-[29rem] sm:min-h-[22rem] lg:min-h-[31rem]"
+            className="min-h-[30rem] sm:min-h-[23rem] lg:min-h-[32rem]"
           >
-            <h3 className="type-heading">{stage.label}</h3>
+            <h3 className="type-subtitle">{stage.label}</h3>
             <dl className="mt-4 text-sm">
               <dt className="sr-only">Role</dt>
               <dd className="text-[15px] leading-relaxed text-pretty text-muted">{stage.role}</dd>

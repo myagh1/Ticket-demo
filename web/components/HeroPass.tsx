@@ -2,11 +2,12 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { BadgeCheck, RotateCw } from "lucide-react";
-import Image from "next/image";
+
 import { useState, type PointerEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useReadContract } from "wagmi";
 
+import { TicketStub } from "@/components/TicketStub";
 import { ExplorerLink } from "@/components/ui";
 import { useStatus } from "@/hooks/useStatus";
 import { EVENTS } from "@/lib/events";
@@ -14,8 +15,7 @@ import { contractUrl, NETWORKS, shortHex, tokenUrl } from "@/lib/networks";
 import { ticketPassAbi } from "@/lib/ticketPassAbi";
 
 const TILT_DEGREES = 7;
-const face =
-  "absolute inset-0 overflow-hidden rounded-lg border border-line bg-white [backface-visibility:hidden]";
+const face = "absolute inset-0 [backface-visibility:hidden]";
 
 export function HeroPass() {
   const [flipped, setFlipped] = useState(false);
@@ -61,21 +61,17 @@ export function HeroPass() {
             animate={{ rotateY: flipped ? 180 : 0 }}
             transition={{ type: "spring", stiffness: 140, damping: 20 }}
             style={{ transformStyle: "preserve-3d" }}
-            className="relative aspect-[4/5] w-full cursor-pointer sm:aspect-[40/21]"
+            className="relative aspect-[5/4] w-full cursor-pointer sm:aspect-[2/1]"
           >
             <div className={face} inert={flipped}>
-              <Image
-                src="/tickets/1.png"
-                alt={`${EVENTS[0].name} ${EVENTS[0].subtitle} ${EVENTS[0].pass}`}
-                fill
-                preload
-                sizes="(min-width: 1024px) 660px, 100vw"
-                className="object-contain"
-              />
+              <TicketStub event={EVENTS[0]} />
             </div>
-            <div className={`${face} [transform:rotateY(180deg)]`} inert={!flipped}>
-              <div className="flex h-full flex-col justify-center gap-4 p-5 sm:flex-row sm:items-center sm:gap-6">
-                <dl className="min-w-0 flex-1 space-y-2 text-sm">
+            <div
+              className={`${face} rounded-lg bg-white shadow-raised [transform:rotateY(180deg)]`}
+              inert={!flipped}
+            >
+              <div className="flex h-full items-center gap-5 p-5 sm:gap-10 sm:p-10">
+                <dl className="min-w-0 flex-1 space-y-1.5 text-[13px] sm:space-y-2.5 sm:text-sm">
                   <div
                     className={`mb-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${verified ? "bg-emerald-50 text-emerald-700" : "bg-ink/5 text-muted"}`}
                   >
@@ -85,22 +81,23 @@ export function HeroPass() {
                   <Row label="Token ID" value="#1" />
                   <Row label="Standard" value="ERC-1155" />
                   <Row label="Network" value={network ? NETWORKS[network].label : "—"} />
-                  <Row label="Contract" value={address ? shortHex(address, 6) : "—"} />
+                  <Row label="Contract" value={address ? shortHex(address) : "—"} />
                   {network && address && (
                     <div onClick={(event) => event.stopPropagation()}>
                       <ExplorerLink href={contractUrl(network, address)}>View on BaseScan</ExplorerLink>
                     </div>
                   )}
                 </dl>
-                <div className="self-center rounded-md border border-line p-3">
+                <div className="border-l-2 border-dashed border-line pl-5 sm:pl-10">
                   {network && address ? (
                     <QRCodeSVG
                       value={tokenUrl(network, address, 1)}
-                      size={112}
+                      size={160}
+                      className="size-24 sm:size-40"
                       title="QR code linking to this token on BaseScan"
                     />
                   ) : (
-                    <div className="size-28 rounded bg-ink/5" />
+                    <div className="size-24 bg-ink/5 sm:size-40" />
                   )}
                 </div>
               </div>
@@ -112,9 +109,12 @@ export function HeroPass() {
         type="button"
         onClick={() => setFlipped((value) => !value)}
         aria-pressed={flipped}
-        className="mx-auto mt-4 flex items-center gap-2 text-sm text-muted hover:text-ink"
+        className="group mx-auto mt-5 flex items-center gap-2 text-sm text-canvas/75 transition-colors hover:text-canvas focus-visible:outline-canvas"
       >
-        <RotateCw className="size-4" aria-hidden />
+        <RotateCw
+          className="size-4 transition-transform duration-300 group-hover:rotate-90"
+          aria-hidden
+        />
         {flipped ? "Show the front" : "Flip to see on-chain details"}
       </button>
     </div>

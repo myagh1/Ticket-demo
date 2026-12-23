@@ -11,11 +11,11 @@ const spring = { type: "spring", stiffness: 170, damping: 24 } as const;
 
 function Box({ at, size, active }: { at: Point3; size: Point3; active: boolean }) {
   const faces = boxFaces(at, size);
-  const edge = active ? "stroke-accent" : "stroke-[#c3c8d1]";
+  const edge = active ? "stroke-accent" : "stroke-[#bdb7a9]";
   return (
     <g className={`transition-colors duration-300 ${edge}`} strokeLinejoin="round">
-      <polygon points={faces.left} className={active ? "fill-[#b9cbf9]" : "fill-[#eef0f3]"} />
-      <polygon points={faces.right} className={active ? "fill-[#8eabf4]" : "fill-[#e0e3e8]"} />
+      <polygon points={faces.left} className={active ? "fill-[#b9cbf9]" : "fill-[#ebe7dd]"} />
+      <polygon points={faces.right} className={active ? "fill-[#8eabf4]" : "fill-[#d9d3c5]"} />
       <polygon points={faces.top} className={active ? "fill-accent-soft" : "fill-white"} />
     </g>
   );
@@ -28,10 +28,10 @@ function Coin({ at, active }: { at: Point3; active: boolean }) {
   const ry = 22.5;
   const height = 9;
   return (
-    <g className={active ? "stroke-accent" : "stroke-[#c3c8d1]"}>
+    <g className={active ? "stroke-accent" : "stroke-[#bdb7a9]"}>
       <path
         d={`M${cx - rx} ${cy - height}v${height}a${rx} ${ry} 0 0 0 ${rx * 2} 0v${-height}z`}
-        className={active ? "fill-[#a5bcf7]" : "fill-[#e7e9ed]"}
+        className={active ? "fill-[#a5bcf7]" : "fill-[#e2ddd1]"}
       />
       <ellipse
         cx={cx}
@@ -105,7 +105,7 @@ function QrPlate({ active }: { active: boolean }) {
             <polygon
               key={`${i}-${j}`}
               points={polygon([x, y, z], [x + cell, y, z], [x + cell, y + cell, z], [x, y + cell, z])}
-              className={active ? "fill-accent" : "fill-[#8b93a1]"}
+              className={active ? "fill-accent" : "fill-[#8d8778]"}
             />
           );
         }),
@@ -132,7 +132,7 @@ export function LifecycleDiagram({
   const [packetX, packetY] = project([active * STEP, 0, 0]);
 
   return (
-    <svg viewBox="-122 -66 1010 618" className="block h-auto w-full select-none" aria-hidden>
+    <svg viewBox="-122 -66 1050 618" className="block h-auto w-full select-none" aria-hidden>
       {labels.slice(1).map((label, index) => {
         const track = polygon(
           [index * STEP + SLAB, 58, 5],
@@ -144,7 +144,7 @@ export function LifecycleDiagram({
           <polygon
             key={label}
             points={track}
-            className={`transition-colors duration-500 ${index < active ? "fill-accent" : "fill-[#d9dce2]"}`}
+            className={`transition-colors duration-500 ${index < active ? "fill-accent" : "fill-[#d3cdbe]"}`}
           />
         );
       })}
@@ -171,7 +171,7 @@ export function LifecycleDiagram({
             <text
               x={72}
               y={14}
-              className={`hidden text-[17px] tracking-tight transition-colors sm:block ${isActive ? "fill-ink font-semibold" : "fill-muted font-medium group-hover:fill-ink"}`}
+              className={`hidden text-[17px] transition-colors sm:block ${isActive ? "fill-ink font-semibold" : "fill-muted font-medium group-hover:fill-ink"}`}
             >
               {label}
             </text>
