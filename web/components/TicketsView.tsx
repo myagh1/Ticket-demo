@@ -110,7 +110,7 @@ export function TicketsView() {
               className="grid items-center gap-x-14 gap-y-8 border-line py-10 first:pt-0 not-first:border-t sm:py-14 lg:grid-cols-12"
             >
               <div className="lg:col-span-7">
-                <TicketStub event={event} />
+                <TicketStub event={event} network={network} />
               </div>
               <div className="flex flex-col lg:col-span-5">
                 <div className="flex items-baseline justify-between gap-3">

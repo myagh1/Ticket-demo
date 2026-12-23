@@ -6,7 +6,7 @@ import { useState, type PointerEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useReadContract } from "wagmi";
 
-import { TicketStub } from "@/components/TicketStub";
+import { TicketStub, ticketShape } from "@/components/TicketStub";
 import { ExplorerLink } from "@/components/ui";
 import { useStatus } from "@/hooks/useStatus";
 import { EVENTS } from "@/lib/events";
@@ -60,7 +60,7 @@ export function HeroPass() {
             animate={{ rotateY: flipped ? 180 : 0 }}
             transition={{ type: "spring", stiffness: 140, damping: 20 }}
             style={{ transformStyle: "preserve-3d" }}
-            className="relative aspect-[5/4] w-full cursor-pointer sm:aspect-[2/1]"
+            className={`relative w-full cursor-pointer ${ticketShape}`}
           >
             <div className={face} inert={flipped}>
               <TicketStub event={EVENTS[0]} />

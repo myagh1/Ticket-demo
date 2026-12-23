@@ -9,6 +9,9 @@ export type TicketEvent = {
   entry: string;
   access: string;
   serial: string;
+  /** Accent for the ticket artwork, readable on both white and `tint`. */
+  color: string;
+  tint: string;
 };
 
 export const EVENTS: readonly TicketEvent[] = [
@@ -22,6 +25,8 @@ export const EVENTS: readonly TicketEvent[] = [
     entry: "Sec 28 · Row 14",
     access: "Student Section · Gate 7",
     serial: "UF-SWP-001",
+    color: "#4355d6",
+    tint: "#eef0fd",
   },
   {
     id: 2,
@@ -33,6 +38,8 @@ export const EVENTS: readonly TicketEvent[] = [
     entry: "Doors 9:00 PM",
     access: "Priority Entry · 21+",
     serial: "HWD-VIP-002",
+    color: "#a34a0b",
+    tint: "#fdf4ea",
   },
   {
     id: 3,
@@ -44,5 +51,7 @@ export const EVENTS: readonly TicketEvent[] = [
     entry: "Doors 10:00 PM",
     access: "On-Chain QR · Verified",
     serial: "PIKE-OCT-003",
+    color: "#a3293d",
+    tint: "#fcf0f2",
   },
 ];
