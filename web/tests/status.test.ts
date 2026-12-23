@@ -21,6 +21,7 @@ describe("GET /api/status", () => {
       maxSponsoredMints: 500,
       remainingSponsoredMints: 380,
       contractAddress: MAINNET_CONTRACT,
+      contracts: { base: MAINNET_CONTRACT, "base-sepolia": SEPOLIA_CONTRACT },
     });
   });
 

@@ -16,11 +16,19 @@ npm run dev
 | `npm run lint`  | Run ESLint            |
 | `npm run build` | Create a production build |
 
+## Pages
+
+| Path       | Purpose                                                        |
+| ---------- | -------------------------------------------------------------- |
+| `/`        | Overview, live sponsorship status, and an interactive sample pass |
+| `/mint`    | Pick an event and mint a sponsored ticket                      |
+| `/tickets` | View, verify, and transfer the connected wallet's tickets      |
+
 ## API
 
 | Route                    | Purpose                                                       |
 | ------------------------ | ------------------------------------------------------------- |
-| `GET /api/status`        | Active network, contract address, and remaining sponsored mints |
+| `GET /api/status`        | Active network, contract addresses, and remaining sponsored mints |
 | `GET /api/nonce?address` | Single-use nonce and the message to sign (valid for 5 minutes); 20 requests per minute per IP |
 | `POST /api/mint`         | Verifies the request and mints one ticket from the relayer    |
 

@@ -33,13 +33,17 @@ export async function getSponsorshipStatus() {
   const mainnetAddress = mainnetContractAddress();
   const useMainnet = sponsorEnabled && mainnetAddress !== undefined && used < max;
 
+  const sepoliaAddress = sepoliaContractAddress();
+
   return {
     activeNetwork: (useMainnet ? "base" : "base-sepolia") as NetworkName,
     sponsorEnabled,
     sponsoredMintsUsed: used,
     maxSponsoredMints: max,
     remainingSponsoredMints: max - used,
-    contractAddress: useMainnet ? mainnetAddress : sepoliaContractAddress(),
+    contractAddress: useMainnet ? mainnetAddress : sepoliaAddress,
+    // Both deployments, so tickets stay visible after the app falls back to testnet.
+    contracts: { base: mainnetAddress ?? null, "base-sepolia": sepoliaAddress },
   };
 }
 
