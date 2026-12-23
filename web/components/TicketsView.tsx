@@ -10,6 +10,7 @@ import { useState, type ReactNode } from "react";
 import type { Address } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 
+import { AddToWalletButton } from "@/components/AddToWalletButton";
 import { TransferModal } from "@/components/TransferModal";
 import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { VerifyModal } from "@/components/VerifyModal";
@@ -143,6 +144,13 @@ export function TicketsView() {
                 >
                   <Send className="size-4" aria-hidden /> Transfer
                 </button>
+              </div>
+              <div className="mt-3">
+                <AddToWalletButton
+                  key={`${network}-${owner}`}
+                  network={network}
+                  tokenId={event.id}
+                />
               </div>
             </div>
           </motion.li>

@@ -16,6 +16,7 @@ import {
 } from "viem";
 import { useAccount, useSignMessage } from "wagmi";
 
+import { AddToWalletButton } from "@/components/AddToWalletButton";
 import { Turnstile } from "@/components/Turnstile";
 import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { STATUS_QUERY_KEY, useStatus } from "@/hooks/useStatus";
@@ -247,7 +248,14 @@ export function MintPanel() {
                 <span className="font-mono">{shortHex(state.receipt.txHash, 8)}</span>
               </ExplorerLink>
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5">
+              <AddToWalletButton
+                key={state.receipt.txHash}
+                network={state.receipt.network}
+                tokenId={state.event.id}
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-3">
               <Link href={`/tickets?network=${state.receipt.network}`} className={primaryButton}>
                 View in My Tickets
               </Link>

@@ -4,10 +4,10 @@ import { Check, Copy, ExternalLink } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 export const primaryButton =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg [&_svg]:shrink-0 bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 export const secondaryButton =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink/25 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg [&_svg]:shrink-0 border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink/25 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 export function ExplorerLink({ href, children }: { href: string; children: ReactNode }) {
   return (
