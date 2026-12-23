@@ -1,8 +1,9 @@
 import { getAddress, isAddress } from "viem";
 
 import { buildClaimMessage } from "@/lib/claimMessage";
-import { jsonError, serviceUnavailable } from "@/lib/http";
+import { clientIp, jsonError, serviceUnavailable } from "@/lib/http";
 import { issueNonce } from "@/lib/nonce";
+import { checkNonceLimit } from "@/lib/rateLimit";
 
 export async function GET(request: Request) {
   const input = new URL(request.url).searchParams.get("address");
@@ -11,6 +12,14 @@ export async function GET(request: Request) {
   }
 
   try {
+    if (!(await checkNonceLimit(clientIp(request)))) {
+      return jsonError(
+        429,
+        "RATE_LIMITED",
+        "Too many requests from your network. Please wait a minute and try again.",
+      );
+    }
+
     const address = getAddress(input);
     const nonce = await issueNonce(address);
     return Response.json(

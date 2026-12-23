@@ -21,7 +21,7 @@ npm run dev
 | Route                    | Purpose                                                       |
 | ------------------------ | ------------------------------------------------------------- |
 | `GET /api/status`        | Active network, contract address, and remaining sponsored mints |
-| `GET /api/nonce?address` | Single-use nonce and the message to sign (valid for 5 minutes) |
+| `GET /api/nonce?address` | Single-use nonce and the message to sign (valid for 5 minutes); 20 requests per minute per IP |
 | `POST /api/mint`         | Verifies the request and mints one ticket from the relayer    |
 
 `POST /api/mint` runs these checks in order, and stops at the first failure:
