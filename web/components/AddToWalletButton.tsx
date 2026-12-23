@@ -2,10 +2,11 @@
 
 import { Check, Loader2, Wallet } from "lucide-react";
 import { useState } from "react";
-import { useAccount, useSwitchChain } from "wagmi";
+import { useAccount, useSwitchChain, type Connector } from "wagmi";
 
 import { CopyButton, secondaryButton } from "@/components/ui";
 import { useStatus } from "@/hooks/useStatus";
+import { isMobileBrowser } from "@/lib/device";
 import { NETWORKS } from "@/lib/networks";
 import type { NetworkName } from "@/lib/sponsorship";
 
@@ -24,6 +25,15 @@ function isRejection(error: unknown): boolean {
   return false;
 }
 
+/** Coinbase Wallet and WalletConnect can't add ERC-1155 tickets, nor can a plain mobile browser. */
+function canWatchAsset({ id, type }: Connector): boolean {
+  const name = id.toLowerCase();
+  if (name.includes("coinbase") || name.includes("walletconnect") || type === "walletConnect") {
+    return false;
+  }
+  return !isMobileBrowser() || "ethereum" in window;
+}
+
 /**
  * Asks the connected wallet to display a ticket (EIP-747). Support for ERC-1155 varies, so any
  * failure other than a dismissed prompt falls back to details the visitor can enter by hand.
@@ -34,7 +44,9 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
   const { switchChainAsync } = useSwitchChain();
   const contract = useStatus().data?.contracts[network];
 
-  if (!contract || !connector || status !== "connected") return null;
+  if (!contract || status !== "connected" || !connector || !canWatchAsset(connector)) {
+    return null;
+  }
 
   const { chain, label } = NETWORKS[network];
   const busy = state === "switching" || state === "adding";

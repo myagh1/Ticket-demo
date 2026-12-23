@@ -3,16 +3,13 @@
 import { useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 
+import { isMobileBrowser } from "@/lib/device";
+
 const subscribe = () => () => {};
 
 /** A MetaMask link for this page, or null on desktop and wherever a wallet is already injected. */
 function deepLink(): string | null {
-  const { userAgent, maxTouchPoints } = navigator;
-  const mobile =
-    /Android|iPhone|iPad|iPod/i.test(userAgent) ||
-    // iPadOS identifies itself as a Mac.
-    (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
-  if (!mobile || "ethereum" in window) return null;
+  if (!isMobileBrowser() || "ethereum" in window) return null;
   return `https://metamask.app.link/dapp/${window.location.host}${window.location.pathname}`;
 }
 

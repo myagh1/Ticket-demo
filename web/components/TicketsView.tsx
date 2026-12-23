@@ -165,7 +165,7 @@ export function TicketsView() {
                     View on OpenSea
                   </a>
                 )}
-                <div className="mt-3">
+                <div className="mt-3 empty:hidden">
                   <AddToWalletButton
                     key={`${network}-${owner}`}
                     network={network}

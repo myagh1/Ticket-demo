@@ -169,7 +169,7 @@ export function MintPanel() {
                 <span className="font-mono">{shortHex(state.receipt.txHash, 8)}</span>
               </ExplorerLink>
             </p>
-            <div className="mt-5">
+            <div className="mt-5 empty:hidden">
               <AddToWalletButton
                 key={state.receipt.txHash}
                 network={state.receipt.network}
