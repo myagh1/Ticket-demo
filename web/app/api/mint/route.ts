@@ -1,19 +1,6 @@
-import {
-  createPublicClient,
-  getAddress,
-  http,
-  isAddress,
-  isHex,
-  verifyMessage,
-  type Address,
-  type Hex,
-} from "viem";
-import { base, baseSepolia } from "viem/chains";
+import { getAddress, isAddress, type Address } from "viem";
 
-import { buildClaimMessage } from "@/lib/claimMessage";
-import { readEnv } from "@/lib/env";
 import { clientIp, jsonError, serviceUnavailable } from "@/lib/http";
-import { consumeNonce, NONCE_PATTERN } from "@/lib/nonce";
 import { checkMintLimits } from "@/lib/rateLimit";
 import { explorerTxUrl, mintTicket } from "@/lib/relayer";
 import { releaseMintTarget, reserveMintTarget } from "@/lib/sponsorship";
@@ -24,12 +11,6 @@ export const maxDuration = 60;
 
 const EVENT_IDS = [1, 2, 3];
 const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
-
-// Smart wallet signatures are bound to the chain the wallet was on, so both are checked.
-const SIGNATURE_CHAINS = [
-  { chain: base, rpcEnv: "BASE_MAINNET_RPC_URL" },
-  { chain: baseSepolia, rpcEnv: "BASE_SEPOLIA_RPC_URL" },
-];
 
 const LIMIT_MESSAGES = {
   wallet: "This wallet has reached its free ticket limit for today. Please try again in 24 hours.",
@@ -48,22 +29,10 @@ export async function POST(request: Request) {
 }
 
 async function handleMint(input: MintRequest, ip: string | undefined) {
-  const { address, eventId, signature, nonce, turnstileToken } = input;
+  const { address, eventId, turnstileToken } = input;
 
   if (!(await verifyTurnstile(turnstileToken, ip))) {
     return jsonError(403, "TURNSTILE_FAILED", "Human verification failed. Please try again.");
-  }
-
-  if (!(await consumeNonce(address, nonce))) {
-    return jsonError(
-      401,
-      "INVALID_NONCE",
-      "This signature request has expired or was already used. Please sign again.",
-    );
-  }
-
-  if (!(await isSignedBy(address, buildClaimMessage(address, nonce), signature))) {
-    return jsonError(401, "INVALID_SIGNATURE", "The signature does not match this wallet.");
   }
 
   const exceeded = await checkMintLimits(address, ip);
@@ -108,8 +77,6 @@ async function handleMint(input: MintRequest, ip: string | undefined) {
 type MintRequest = {
   address: Address;
   eventId: number;
-  signature: Hex;
-  nonce: string;
   turnstileToken: string;
 };
 
@@ -117,19 +84,13 @@ function parseMintRequest(body: unknown): MintRequest | { code: string; error: s
   if (typeof body !== "object" || body === null) {
     return { code: "INVALID_BODY", error: "The request must be a JSON object." };
   }
-  const { address, eventId, signature, nonce, turnstileToken } = body as Record<string, unknown>;
+  const { address, eventId, turnstileToken } = body as Record<string, unknown>;
 
   if (typeof address !== "string" || !isAddress(address)) {
     return { code: "INVALID_ADDRESS", error: "Enter a valid wallet address." };
   }
   if (typeof eventId !== "number" || !EVENT_IDS.includes(eventId)) {
     return { code: "INVALID_EVENT", error: "Choose event 1, 2, or 3." };
-  }
-  if (!isHex(signature)) {
-    return { code: "INVALID_SIGNATURE_FORMAT", error: "A wallet signature is required." };
-  }
-  if (typeof nonce !== "string" || !NONCE_PATTERN.test(nonce)) {
-    return { code: "INVALID_NONCE_FORMAT", error: "A valid nonce is required." };
   }
   if (
     typeof turnstileToken !== "string" ||
@@ -139,27 +100,5 @@ function parseMintRequest(body: unknown): MintRequest | { code: string; error: s
     return { code: "MISSING_TURNSTILE", error: "Complete the human verification step." };
   }
 
-  return { address: getAddress(address), eventId, signature, nonce, turnstileToken };
-}
-
-/**
- * Ordinary wallets are checked locally. Smart wallets (ERC-1271, or ERC-6492 before deployment)
- * can only be checked by a chain, so an RPC failure there throws rather than reporting a mismatch.
- */
-async function isSignedBy(address: Address, message: string, signature: Hex): Promise<boolean> {
-  const input = { address, message, signature };
-  try {
-    if (await verifyMessage(input)) return true;
-  } catch {
-    // Not a 65-byte signature, so it may come from a smart wallet.
-  }
-
-  for (const { chain, rpcEnv } of SIGNATURE_CHAINS) {
-    const transport = http(readEnv(rpcEnv) ?? chain.rpcUrls.default.http[0], {
-      timeout: 5_000,
-      retryCount: 1,
-    });
-    if (await createPublicClient({ chain, transport }).verifyMessage(input)) return true;
-  }
-  return false;
+  return { address: getAddress(address), eventId, turnstileToken };
 }

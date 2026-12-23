@@ -20,12 +20,6 @@ export class FakeRedis {
     return "OK";
   }
 
-  async getdel(key: string) {
-    const value = this.get(key);
-    this.entries.delete(key);
-    return value;
-  }
-
   async incr(key: string) {
     return this.add(key, 1);
   }

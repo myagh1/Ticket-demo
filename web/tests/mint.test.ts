@@ -11,8 +11,6 @@ import { base, baseSepolia } from "viem/chains";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/api/mint/route";
-import { buildClaimMessage } from "@/lib/claimMessage";
-import { issueNonce } from "@/lib/nonce";
 import { ticketPassAbi } from "@/lib/ticketPassAbi";
 
 import { COUNTER_KEY, MAINNET_CONTRACT, redis, SEPOLIA_CONTRACT, useTestEnvironment } from "./setup";
@@ -22,14 +20,12 @@ const chain = vi.hoisted(() => ({
   writeContract: vi.fn(),
   waitForTransactionReceipt: vi.fn(),
   createWalletClient: vi.fn(),
-  verifyMessage: vi.fn(),
 }));
 
 vi.mock("@/lib/redis", () => ({ getRedis: () => redis }));
 vi.mock("viem", async (importOriginal) => ({
   ...(await importOriginal<typeof import("viem")>()),
-  createPublicClient: ({ chain: { id } }: { chain: { id: number } }) => ({
-    verifyMessage: (input: unknown) => chain.verifyMessage(id, input),
+  createPublicClient: () => ({
     simulateContract: chain.simulateContract,
     waitForTransactionReceipt: chain.waitForTransactionReceipt,
   }),
@@ -52,13 +48,13 @@ function post(body: unknown, ip = "203.0.113.1") {
   );
 }
 
-async function signedRequest(wallet: Wallet, eventId = 1) {
-  const nonce = await issueNonce(wallet.address);
-  const signature = await wallet.signMessage({ message: buildClaimMessage(wallet.address, nonce) });
-  return { address: wallet.address, eventId, signature, nonce, turnstileToken: "token" };
-}
+const mintRequest = (wallet: Wallet, eventId = 1) => ({
+  address: wallet.address,
+  eventId,
+  turnstileToken: "token",
+});
 
-const mint = async (wallet: Wallet, ip?: string) => post(await signedRequest(wallet), ip);
+const mint = (wallet: Wallet, ip?: string) => post(mintRequest(wallet), ip);
 
 describe("POST /api/mint", () => {
   useTestEnvironment();
@@ -72,7 +68,6 @@ describe("POST /api/mint", () => {
     chain.simulateContract.mockReset().mockImplementation(async (request) => ({ request }));
     chain.writeContract.mockReset().mockResolvedValue(TX_HASH);
     chain.waitForTransactionReceipt.mockReset().mockResolvedValue({ status: "success" });
-    chain.verifyMessage.mockReset().mockResolvedValue(false);
     chain.createWalletClient
       .mockReset()
       .mockImplementation(() => ({ writeContract: chain.writeContract }));
@@ -80,7 +75,7 @@ describe("POST /api/mint", () => {
 
   it("mints one ticket on Base and returns the transaction", async () => {
     const wallet = newWallet();
-    const response = await post(await signedRequest(wallet, 2));
+    const response = await post(mintRequest(wallet, 2));
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
@@ -109,11 +104,9 @@ describe("POST /api/mint", () => {
       ["event 4", { eventId: 4 }],
       ["a fractional event", { eventId: 1.5 }],
       ["an event sent as text", { eventId: "1" }],
-      ["a non-hex signature", { signature: "nope" }],
-      ["a malformed nonce", { nonce: "abc:*" }],
       ["a missing Turnstile token", { turnstileToken: "" }],
     ])("rejects %s", async (_case, override) => {
-      const response = await post({ ...(await signedRequest(newWallet())), ...override });
+      const response = await post({ ...mintRequest(newWallet()), ...override });
       expect(response.status).toBe(400);
       expect(fetchMock).not.toHaveBeenCalled();
       expect(chain.writeContract).not.toHaveBeenCalled();
@@ -151,95 +144,13 @@ describe("POST /api/mint", () => {
     });
   });
 
-  describe("signature and nonce", () => {
-    it("rejects a signature from another wallet", async () => {
-      const request = await signedRequest(newWallet());
-      const signature = await newWallet().signMessage({
-        message: buildClaimMessage(request.address, request.nonce),
-      });
-      const response = await post({ ...request, signature });
-      expect(response.status).toBe(401);
-      expect(await response.json()).toMatchObject({ code: "INVALID_SIGNATURE" });
+  it("needs only an address, an event, and a Turnstile token", async () => {
+    const response = await post({
+      address: newWallet().address,
+      eventId: 1,
+      turnstileToken: "token",
     });
-
-    it("rejects a signature over a different message", async () => {
-      const wallet = newWallet();
-      const signature = await wallet.signMessage({ message: "something else" });
-      const response = await post({ ...(await signedRequest(wallet)), signature });
-      expect(await response.json()).toMatchObject({ code: "INVALID_SIGNATURE" });
-    });
-
-    it("rejects a malformed signature", async () => {
-      const response = await post({ ...(await signedRequest(newWallet())), signature: "0x1234" });
-      expect(response.status).toBe(401);
-    });
-
-    it("rejects a replayed request", async () => {
-      const request = await signedRequest(newWallet());
-      expect((await post(request)).status).toBe(200);
-
-      const replay = await post(request);
-      expect(replay.status).toBe(401);
-      expect(await replay.json()).toMatchObject({ code: "INVALID_NONCE" });
-      expect(chain.writeContract).toHaveBeenCalledTimes(1);
-    });
-
-    it("accepts only one of several simultaneous replays", async () => {
-      const request = await signedRequest(newWallet());
-      const responses = await Promise.all([post(request), post(request), post(request)]);
-      expect(responses.map((r) => r.status).sort()).toEqual([200, 401, 401]);
-    });
-
-    it("rejects an expired nonce", async () => {
-      const request = await signedRequest(newWallet());
-      vi.setSystemTime(Date.now() + 5 * 60 * 1000 + 1);
-      expect((await post(request)).status).toBe(401);
-    });
-
-    it("rejects a nonce issued to another wallet", async () => {
-      const request = await signedRequest(newWallet());
-      const { nonce } = await signedRequest(newWallet());
-      expect((await post({ ...request, nonce })).status).toBe(401);
-    });
-  });
-
-  describe("smart wallet signatures", () => {
-    // Longer than an ordinary 65-byte signature, like a passkey wallet's.
-    const signature = `0x${"cd".repeat(200)}` as const;
-    const smartRequest = async () => ({ ...(await signedRequest(newWallet())), signature });
-
-    it("accepts a signature that Base verifies", async () => {
-      chain.verifyMessage.mockResolvedValue(true);
-      const request = await smartRequest();
-
-      expect((await post(request)).status).toBe(200);
-      expect(chain.verifyMessage).toHaveBeenCalledExactlyOnceWith(base.id, {
-        address: request.address,
-        message: buildClaimMessage(request.address, request.nonce),
-        signature,
-      });
-    });
-
-    it("accepts a signature made while the wallet was on Base Sepolia", async () => {
-      chain.verifyMessage.mockImplementation(async (id) => id === baseSepolia.id);
-      expect((await post(await smartRequest())).status).toBe(200);
-    });
-
-    it("rejects a signature that neither chain verifies", async () => {
-      expect((await post(await smartRequest())).status).toBe(401);
-      expect(chain.writeContract).not.toHaveBeenCalled();
-    });
-
-    it("fails closed when the RPC is unreachable", async () => {
-      chain.verifyMessage.mockRejectedValue(new Error("rpc down"));
-      expect((await post(await smartRequest())).status).toBe(503);
-      expect(chain.writeContract).not.toHaveBeenCalled();
-    });
-
-    it("checks ordinary wallets without any RPC call", async () => {
-      expect((await mint(newWallet())).status).toBe(200);
-      expect(chain.verifyMessage).not.toHaveBeenCalled();
-    });
+    expect(response.status).toBe(200);
   });
 
   describe("24-hour rate limits", () => {

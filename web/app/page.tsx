@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: "Free Gasless Mint",
-    body: "Sign a zero-gas message and our relayer pays to mint your ticket.",
+    body: "Nothing to sign and no gas to pay. Our relayer mints your ticket.",
   },
   {
     title: "Verify & Transfer On-Chain",
