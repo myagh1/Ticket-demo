@@ -22,12 +22,14 @@ const chain = vi.hoisted(() => ({
   writeContract: vi.fn(),
   waitForTransactionReceipt: vi.fn(),
   createWalletClient: vi.fn(),
+  verifyMessage: vi.fn(),
 }));
 
 vi.mock("@/lib/redis", () => ({ getRedis: () => redis }));
 vi.mock("viem", async (importOriginal) => ({
   ...(await importOriginal<typeof import("viem")>()),
-  createPublicClient: () => ({
+  createPublicClient: ({ chain: { id } }: { chain: { id: number } }) => ({
+    verifyMessage: (input: unknown) => chain.verifyMessage(id, input),
     simulateContract: chain.simulateContract,
     waitForTransactionReceipt: chain.waitForTransactionReceipt,
   }),
@@ -70,6 +72,7 @@ describe("POST /api/mint", () => {
     chain.simulateContract.mockReset().mockImplementation(async (request) => ({ request }));
     chain.writeContract.mockReset().mockResolvedValue(TX_HASH);
     chain.waitForTransactionReceipt.mockReset().mockResolvedValue({ status: "success" });
+    chain.verifyMessage.mockReset().mockResolvedValue(false);
     chain.createWalletClient
       .mockReset()
       .mockImplementation(() => ({ writeContract: chain.writeContract }));
@@ -197,6 +200,45 @@ describe("POST /api/mint", () => {
       const request = await signedRequest(newWallet());
       const { nonce } = await signedRequest(newWallet());
       expect((await post({ ...request, nonce })).status).toBe(401);
+    });
+  });
+
+  describe("smart wallet signatures", () => {
+    // Longer than an ordinary 65-byte signature, like a passkey wallet's.
+    const signature = `0x${"cd".repeat(200)}` as const;
+    const smartRequest = async () => ({ ...(await signedRequest(newWallet())), signature });
+
+    it("accepts a signature that Base verifies", async () => {
+      chain.verifyMessage.mockResolvedValue(true);
+      const request = await smartRequest();
+
+      expect((await post(request)).status).toBe(200);
+      expect(chain.verifyMessage).toHaveBeenCalledExactlyOnceWith(base.id, {
+        address: request.address,
+        message: buildClaimMessage(request.address, request.nonce),
+        signature,
+      });
+    });
+
+    it("accepts a signature made while the wallet was on Base Sepolia", async () => {
+      chain.verifyMessage.mockImplementation(async (id) => id === baseSepolia.id);
+      expect((await post(await smartRequest())).status).toBe(200);
+    });
+
+    it("rejects a signature that neither chain verifies", async () => {
+      expect((await post(await smartRequest())).status).toBe(401);
+      expect(chain.writeContract).not.toHaveBeenCalled();
+    });
+
+    it("fails closed when the RPC is unreachable", async () => {
+      chain.verifyMessage.mockRejectedValue(new Error("rpc down"));
+      expect((await post(await smartRequest())).status).toBe(503);
+      expect(chain.writeContract).not.toHaveBeenCalled();
+    });
+
+    it("checks ordinary wallets without any RPC call", async () => {
+      expect((await mint(newWallet())).status).toBe(200);
+      expect(chain.verifyMessage).not.toHaveBeenCalled();
     });
   });
 

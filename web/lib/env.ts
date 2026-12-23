@@ -5,7 +5,7 @@ import { getAddress, isAddress, type Address, type Hex } from "viem";
 const PLACEHOLDER = "PASTE_HERE";
 
 /** Reads a variable, treating blanks and the example placeholder as unset. */
-function readEnv(name: string): string | undefined {
+export function readEnv(name: string): string | undefined {
   const value = process.env[name]?.trim();
   return value && value !== PLACEHOLDER ? value : undefined;
 }

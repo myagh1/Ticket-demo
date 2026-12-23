@@ -1,6 +1,17 @@
-import { getAddress, isAddress, isHex, verifyMessage, type Address, type Hex } from "viem";
+import {
+  createPublicClient,
+  getAddress,
+  http,
+  isAddress,
+  isHex,
+  verifyMessage,
+  type Address,
+  type Hex,
+} from "viem";
+import { base, baseSepolia } from "viem/chains";
 
 import { buildClaimMessage } from "@/lib/claimMessage";
+import { readEnv } from "@/lib/env";
 import { clientIp, jsonError, serviceUnavailable } from "@/lib/http";
 import { consumeNonce, NONCE_PATTERN } from "@/lib/nonce";
 import { checkMintLimits } from "@/lib/rateLimit";
@@ -13,6 +24,12 @@ export const maxDuration = 60;
 
 const EVENT_IDS = [1, 2, 3];
 const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
+
+// Smart wallet signatures are bound to the chain the wallet was on, so both are checked.
+const SIGNATURE_CHAINS = [
+  { chain: base, rpcEnv: "BASE_MAINNET_RPC_URL" },
+  { chain: baseSepolia, rpcEnv: "BASE_SEPOLIA_RPC_URL" },
+];
 
 const LIMIT_MESSAGES = {
   wallet: "This wallet has reached its free ticket limit for today. Please try again in 24 hours.",
@@ -125,11 +142,24 @@ function parseMintRequest(body: unknown): MintRequest | { code: string; error: s
   return { address: getAddress(address), eventId, signature, nonce, turnstileToken };
 }
 
-/** viem throws on malformed signatures; those are treated the same as a mismatch. */
+/**
+ * Ordinary wallets are checked locally. Smart wallets (ERC-1271, or ERC-6492 before deployment)
+ * can only be checked by a chain, so an RPC failure there throws rather than reporting a mismatch.
+ */
 async function isSignedBy(address: Address, message: string, signature: Hex): Promise<boolean> {
+  const input = { address, message, signature };
   try {
-    return await verifyMessage({ address, message, signature });
+    if (await verifyMessage(input)) return true;
   } catch {
-    return false;
+    // Not a 65-byte signature, so it may come from a smart wallet.
   }
+
+  for (const { chain, rpcEnv } of SIGNATURE_CHAINS) {
+    const transport = http(readEnv(rpcEnv) ?? chain.rpcUrls.default.http[0], {
+      timeout: 5_000,
+      retryCount: 1,
+    });
+    if (await createPublicClient({ chain, transport }).verifyMessage(input)) return true;
+  }
+  return false;
 }

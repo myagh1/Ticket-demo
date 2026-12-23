@@ -11,6 +11,7 @@ import type { Address } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 
 import { AddToWalletButton } from "@/components/AddToWalletButton";
+import { MobileMetaMaskLink } from "@/components/MobileMetaMaskLink";
 import { TransferModal } from "@/components/TransferModal";
 import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { VerifyModal } from "@/components/VerifyModal";
@@ -60,6 +61,9 @@ export function TicketsView() {
         <Link href="/mint" className={secondaryButton}>
           Mint a ticket
         </Link>
+        <div className="basis-full empty:hidden">
+          <MobileMetaMaskLink />
+        </div>
       </EmptyState>
     );
   }

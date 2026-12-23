@@ -17,6 +17,7 @@ import {
 import { useAccount, useSignMessage } from "wagmi";
 
 import { AddToWalletButton } from "@/components/AddToWalletButton";
+import { MobileMetaMaskLink } from "@/components/MobileMetaMaskLink";
 import { Turnstile } from "@/components/Turnstile";
 import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { STATUS_QUERY_KEY, useStatus } from "@/hooks/useStatus";
@@ -301,6 +302,8 @@ export function MintPanel() {
                 Connect wallet to mint
               </button>
             )}
+
+            <MobileMetaMaskLink />
 
             {state.step === "verifying" && (
               <p className="text-sm text-muted">
