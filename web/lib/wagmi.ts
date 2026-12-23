@@ -29,7 +29,7 @@ const connectors = connectorsForWallets(
     appName: "TicketPass",
     appDescription: "Free on-chain ERC-1155 event tickets on Base",
     appUrl:
-      typeof window !== "undefined" ? window.location.origin : "https://ticket-demo-pi.vercel.app",
+      typeof window !== "undefined" ? window.location.origin : "https://ticket-demo-live.vercel.app",
     projectId: projectId || "injected-only",
   },
 );
