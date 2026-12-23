@@ -22,12 +22,19 @@ const connectors = connectorsForWallets(
     },
   ],
   // RainbowKit requires a value even when no WalletConnect wallet is listed.
-  { appName: "TicketPass", projectId: projectId || "injected-only" },
+  {
+    appName: "TicketPass",
+    appDescription: "Free on-chain ERC-1155 event tickets on Base",
+    appUrl:
+      typeof window !== "undefined" ? window.location.origin : "https://ticket-demo-pi.vercel.app",
+    projectId: projectId || "injected-only",
+  },
 );
 
 export const wagmiConfig = createConfig({
   chains: [base, baseSepolia],
   connectors,
+  multiInjectedProviderDiscovery: true,
   transports: { [base.id]: http(), [baseSepolia.id]: http() },
   ssr: true,
 });

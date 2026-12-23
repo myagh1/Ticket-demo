@@ -5,8 +5,9 @@ import "@rainbow-me/rainbowkit/styles.css";
 import { lightTheme, RainbowKitProvider } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { WagmiProvider } from "wagmi";
+import { reconnect } from "wagmi/actions";
 
 import { useStatus } from "@/hooks/useStatus";
 import { NETWORKS } from "@/lib/networks";
@@ -14,12 +15,39 @@ import { wagmiConfig } from "@/lib/wagmi";
 
 const theme = lightTheme({ accentColor: "#2563EB", borderRadius: "medium" });
 
+/**
+ * Mobile browsers can suspend the page while the visitor approves in a wallet app, so the
+ * connection is missed. Try to restore it when they come back.
+ */
+function useReconnectOnReturn() {
+  useEffect(() => {
+    let timer: number | undefined;
+    const scheduleReconnect = () => {
+      window.clearTimeout(timer);
+      // Returning can fire both events, and the wallet's reply may take a moment to arrive.
+      timer = window.setTimeout(() => {
+        if (document.visibilityState !== "visible") return;
+        if (wagmiConfig.state.status !== "disconnected") return;
+        void reconnect(wagmiConfig);
+      }, 500);
+    };
+    window.addEventListener("focus", scheduleReconnect);
+    document.addEventListener("visibilitychange", scheduleReconnect);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", scheduleReconnect);
+      document.removeEventListener("visibilitychange", scheduleReconnect);
+    };
+  }, []);
+}
+
 /** Connects new wallets to whichever network the server reports as active. */
 function WalletKit({ children }: { children: ReactNode }) {
   const { data } = useStatus();
   return (
     <RainbowKitProvider
       theme={theme}
+      modalSize="compact"
       initialChain={data ? NETWORKS[data.activeNetwork].chain : undefined}
     >
       {children}
@@ -29,6 +57,7 @@ function WalletKit({ children }: { children: ReactNode }) {
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
+  useReconnectOnReturn();
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
