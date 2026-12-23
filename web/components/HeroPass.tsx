@@ -9,6 +9,7 @@ import { useReadContract } from "wagmi";
 
 import { ExplorerLink } from "@/components/ui";
 import { useStatus } from "@/hooks/useStatus";
+import { EVENTS } from "@/lib/events";
 import { contractUrl, NETWORKS, shortHex, tokenUrl } from "@/lib/networks";
 import { ticketPassAbi } from "@/lib/ticketPassAbi";
 
@@ -65,7 +66,7 @@ export function HeroPass() {
             <div className={face} inert={flipped}>
               <Image
                 src="/tickets/1.png"
-                alt="City FC vs. United Derby Night matchday pass"
+                alt={`${EVENTS[0].name} ${EVENTS[0].subtitle} ${EVENTS[0].pass}`}
                 fill
                 preload
                 sizes="(min-width: 1024px) 560px, 100vw"

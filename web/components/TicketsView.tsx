@@ -124,9 +124,13 @@ export function TicketsView() {
                 {event.pass} · {event.date}
                 <br />
                 {event.venue}
+                <br />
+                {event.entry} · {event.access}
               </p>
               <div className="mt-4 flex items-center justify-between border-t border-dashed border-line pt-4 text-sm">
-                <span className="font-mono text-muted">Token #{event.id}</span>
+                <span className="font-mono text-xs text-muted">
+                  #{event.id} · {event.serial}
+                </span>
                 <ExplorerLink href={tokenUrl(network, contract, event.id)}>BaseScan</ExplorerLink>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
