@@ -25,3 +25,12 @@ export const tokenUrl = (network: NetworkName, address: Address, tokenId: number
 
 export const shortHex = (value: string, size = 4) =>
   `${value.slice(0, size + 2)}…${value.slice(-size)}`;
+
+/** OpenSea no longer lists testnets, so only Base Mainnet tickets have a page. */
+export function openseaItemUrl(
+  network: NetworkName,
+  contract: string,
+  tokenId: number,
+): string | null {
+  return network === "base" ? `https://opensea.io/item/base/${contract}/${tokenId}` : null;
+}

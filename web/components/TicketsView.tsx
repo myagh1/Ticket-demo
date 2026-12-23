@@ -17,7 +17,7 @@ import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { VerifyModal } from "@/components/VerifyModal";
 import { useStatus } from "@/hooks/useStatus";
 import { EVENTS, type TicketEvent } from "@/lib/events";
-import { NETWORKS, tokenUrl } from "@/lib/networks";
+import { NETWORKS, openseaItemUrl, tokenUrl } from "@/lib/networks";
 import type { NetworkName } from "@/lib/sponsorship";
 import { ticketPassAbi } from "@/lib/ticketPassAbi";
 
@@ -99,70 +99,83 @@ export function TicketsView() {
   } else {
     content = (
       <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {owned.map(({ event, quantity }) => (
-          <motion.li
-            key={event.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -3 }}
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
-          >
-            <Image
-              src={event.image}
-              alt={`${event.name} ${event.pass}`}
-              width={1200}
-              height={630}
-              sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-              className="border-b border-line"
-            />
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="font-semibold">
-                  {event.name} — {event.subtitle}
-                </h2>
-                <span className="rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
-                  ×{quantity.toString()}
-                </span>
+        {owned.map(({ event, quantity }) => {
+          const openseaUrl = openseaItemUrl(network, contract, event.id);
+          return (
+            <motion.li
+              key={event.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3 }}
+              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+            >
+              <Image
+                src={event.image}
+                alt={`${event.name} ${event.pass}`}
+                width={1200}
+                height={630}
+                sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                className="border-b border-line"
+              />
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="font-semibold">
+                    {event.name} — {event.subtitle}
+                  </h2>
+                  <span className="rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
+                    ×{quantity.toString()}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-muted">
+                  {event.pass} · {event.date}
+                  <br />
+                  {event.venue}
+                  <br />
+                  {event.entry} · {event.access}
+                </p>
+                <div className="mt-4 flex items-center justify-between border-t border-dashed border-line pt-4 text-sm">
+                  <span className="font-mono text-xs text-muted">
+                    #{event.id} · {event.serial}
+                  </span>
+                  <ExplorerLink href={tokenUrl(network, contract, event.id)}>BaseScan</ExplorerLink>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setModal({ kind: "verify", event })}
+                    className={secondaryButton}
+                  >
+                    <QrCode className="size-4" aria-hidden /> Verify / QR
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModal({ kind: "transfer", event })}
+                    className={secondaryButton}
+                  >
+                    <Send className="size-4" aria-hidden /> Transfer
+                  </button>
+                </div>
+                {openseaUrl && (
+                  <a
+                    href={openseaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${secondaryButton} mt-3`}
+                  >
+                    View on OpenSea
+                  </a>
+                )}
+                <div className="mt-3">
+                  <AddToWalletButton
+                    key={`${network}-${owner}`}
+                    network={network}
+                    tokenId={event.id}
+                  />
+                </div>
               </div>
-              <p className="mt-2 text-sm text-muted">
-                {event.pass} · {event.date}
-                <br />
-                {event.venue}
-                <br />
-                {event.entry} · {event.access}
-              </p>
-              <div className="mt-4 flex items-center justify-between border-t border-dashed border-line pt-4 text-sm">
-                <span className="font-mono text-xs text-muted">
-                  #{event.id} · {event.serial}
-                </span>
-                <ExplorerLink href={tokenUrl(network, contract, event.id)}>BaseScan</ExplorerLink>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setModal({ kind: "verify", event })}
-                  className={secondaryButton}
-                >
-                  <QrCode className="size-4" aria-hidden /> Verify / QR
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setModal({ kind: "transfer", event })}
-                  className={secondaryButton}
-                >
-                  <Send className="size-4" aria-hidden /> Transfer
-                </button>
-              </div>
-              <div className="mt-3">
-                <AddToWalletButton
-                  key={`${network}-${owner}`}
-                  network={network}
-                  tokenId={event.id}
-                />
-              </div>
-            </div>
-          </motion.li>
-        ))}
+            </motion.li>
+          );
+        })}
       </ul>
     );
   }

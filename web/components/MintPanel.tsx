@@ -16,7 +16,7 @@ import { Turnstile } from "@/components/Turnstile";
 import { ExplorerLink, primaryButton, secondaryButton } from "@/components/ui";
 import { STATUS_QUERY_KEY, useStatus } from "@/hooks/useStatus";
 import { EVENTS, type TicketEvent } from "@/lib/events";
-import { NETWORKS, shortHex, txUrl } from "@/lib/networks";
+import { NETWORKS, openseaItemUrl, shortHex, txUrl } from "@/lib/networks";
 import type { NetworkName } from "@/lib/sponsorship";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -110,6 +110,11 @@ export function MintPanel() {
 
   const network =
     state.step === "confirmed" ? state.receipt.network : (status?.activeNetwork ?? "base-sepolia");
+  const contract = status?.contracts[network];
+  const openseaUrl =
+    state.step === "confirmed" && contract
+      ? openseaItemUrl(network, contract, state.event.id)
+      : null;
 
   return (
     <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -175,6 +180,16 @@ export function MintPanel() {
               <Link href={`/tickets?network=${state.receipt.network}`} className={primaryButton}>
                 View in My Tickets
               </Link>
+              {openseaUrl && (
+                <a
+                  href={openseaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={secondaryButton}
+                >
+                  View on OpenSea
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => setState({ step: "idle" })}
