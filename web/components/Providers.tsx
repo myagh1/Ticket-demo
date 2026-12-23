@@ -13,7 +13,12 @@ import { useStatus } from "@/hooks/useStatus";
 import { NETWORKS } from "@/lib/networks";
 import { wagmiConfig } from "@/lib/wagmi";
 
-const theme = lightTheme({ accentColor: "#2563EB", borderRadius: "medium" });
+const baseTheme = lightTheme({ accentColor: "#1f4fd8", borderRadius: "small" });
+const theme = {
+  ...baseTheme,
+  fonts: { body: "var(--font-inter), sans-serif" },
+  shadows: { ...baseTheme.shadows, connectButton: "none" },
+};
 
 /**
  * Mobile browsers can suspend the page while the visitor approves in a wallet app, so the

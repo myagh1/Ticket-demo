@@ -124,7 +124,7 @@ export function TransferModal({
               placeholder="0x…"
               autoComplete="off"
               spellCheck={false}
-              className="mt-1.5 w-full rounded-lg border border-line px-3 py-2 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+              className="mt-1.5 w-full rounded-md border border-line px-3 py-2 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
             />
           </label>
           {to && !valid && (

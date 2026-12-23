@@ -15,7 +15,7 @@ import { ticketPassAbi } from "@/lib/ticketPassAbi";
 
 const TILT_DEGREES = 7;
 const face =
-  "absolute inset-0 overflow-hidden rounded-2xl border border-line bg-white [backface-visibility:hidden]";
+  "absolute inset-0 overflow-hidden rounded-lg border border-line bg-white [backface-visibility:hidden]";
 
 export function HeroPass() {
   const [flipped, setFlipped] = useState(false);
@@ -69,7 +69,7 @@ export function HeroPass() {
                 alt={`${EVENTS[0].name} ${EVENTS[0].subtitle} ${EVENTS[0].pass}`}
                 fill
                 preload
-                sizes="(min-width: 1024px) 560px, 100vw"
+                sizes="(min-width: 1024px) 660px, 100vw"
                 className="object-contain"
               />
             </div>
@@ -92,7 +92,7 @@ export function HeroPass() {
                     </div>
                   )}
                 </dl>
-                <div className="self-center rounded-xl border border-line p-3">
+                <div className="self-center rounded-md border border-line p-3">
                   {network && address ? (
                     <QRCodeSVG
                       value={tokenUrl(network, address, 1)}

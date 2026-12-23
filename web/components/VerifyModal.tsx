@@ -30,7 +30,7 @@ export function VerifyModal({ event, network, contract, owner, onClose }: Ticket
         Ownership verified on {NETWORKS[network].label}
       </p>
       <div className="my-5 flex justify-center">
-        <div className="rounded-xl border border-line p-4">
+        <div className="rounded-md border border-line p-4">
           <QRCodeSVG value={payload} size={192} title="Ticket ownership proof" />
         </div>
       </div>

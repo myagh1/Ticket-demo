@@ -22,6 +22,7 @@ npm run dev
 | ---------- | -------------------------------------------------------------- |
 | `/`        | Overview, live sponsorship status, and an interactive sample pass |
 | `/mint`    | Pick an event and mint a sponsored ticket                      |
+| `/smart-contracts` | Interactive mint lifecycle, annotated contract source, and outlook |
 | `/tickets` | View, verify, and transfer the connected wallet's tickets      |
 
 ## API

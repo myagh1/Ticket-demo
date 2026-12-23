@@ -74,7 +74,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
   if (!canWatchAsset(connector)) {
     if (!isMobileBrowser()) return null;
     return (
-      <details className="w-full rounded-lg border border-line bg-white text-sm text-muted">
+      <details className="w-full rounded-md border border-line bg-white text-sm text-muted">
         <summary className="cursor-pointer px-4 py-2.5 font-medium text-ink">
           Import manually in MetaMask
         </summary>
@@ -142,7 +142,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
           <p className="mt-2">Switch your wallet to {label}, then try again.</p>
         )}
         {state === "manual" && (
-          <div className="mt-2 space-y-2 rounded-lg border border-line bg-canvas p-3">
+          <div className="mt-2 space-y-2 rounded-md border border-line bg-canvas p-3">
             <p>
               Your wallet couldn&apos;t add it automatically. In your wallet, choose Import NFT on{" "}
               {label} and enter:

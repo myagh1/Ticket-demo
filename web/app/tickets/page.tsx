@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { gutter, PageHeader } from "@/components/layout";
 import { TicketsView } from "@/components/TicketsView";
 
 export const metadata: Metadata = { title: "My Tickets" };
@@ -8,10 +9,14 @@ export const metadata: Metadata = { title: "My Tickets" };
 export default function TicketsPage() {
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">My Tickets</h1>
-      <p className="mt-3 text-muted">Read live from the TicketPass contract.</p>
+      <PageHeader title="My Tickets">
+        <p>
+          Read live from the TicketPass contract. Show a QR code to prove ownership, or transfer a
+          ticket to another wallet.
+        </p>
+      </PageHeader>
       {/* TicketsView reads the query string, which is only known at request time. */}
-      <Suspense fallback={<p className="mt-10 text-sm text-muted">Loading…</p>}>
+      <Suspense fallback={<p className={`py-16 text-sm text-muted ${gutter}`}>Loading…</p>}>
         <TicketsView />
       </Suspense>
     </>

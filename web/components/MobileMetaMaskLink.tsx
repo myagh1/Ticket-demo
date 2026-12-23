@@ -19,7 +19,7 @@ export function MobileMetaMaskLink() {
   if (!href || status !== "disconnected") return null;
 
   return (
-    <div className="text-center text-sm">
+    <div className="text-sm">
       <a href={href} className="font-medium text-accent underline underline-offset-4">
         Open in MetaMask
       </a>

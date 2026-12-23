@@ -117,14 +117,13 @@ export function MintPanel() {
       : null;
 
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <fieldset disabled={busy} className="grid min-w-0 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+    <div className="grid lg:grid-cols-12">
+      <fieldset disabled={busy} className="min-w-0 divide-y divide-line border-line lg:col-span-7 lg:border-r">
         <legend className="sr-only">Choose an event</legend>
         {EVENTS.map((event) => (
-          <motion.label
+          <label
             key={event.id}
-            whileTap={{ scale: 0.99 }}
-            className="flex cursor-pointer flex-col gap-4 rounded-2xl border border-line bg-white p-4 transition-colors has-checked:border-accent has-checked:ring-1 has-checked:ring-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:flex-row lg:items-center"
+            className="group relative flex cursor-pointer items-center gap-4 px-5 py-6 transition-colors hover:bg-white has-checked:bg-white has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent sm:gap-7 sm:px-10 sm:py-8"
           >
             <input
               type="radio"
@@ -133,34 +132,47 @@ export function MintPanel() {
               checked={selected.id === event.id}
               onChange={() => setSelected(event)}
             />
+            <span
+              className="absolute inset-y-0 left-0 w-0.5 bg-accent opacity-0 transition-opacity group-has-checked:opacity-100"
+              aria-hidden
+            />
             <Image
               src={event.image}
               alt=""
               width={1200}
               height={630}
-              sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 100vw"
-              className="rounded-lg border border-line lg:w-60"
+              sizes="(min-width: 640px) 240px, 112px"
+              className="w-28 shrink-0 rounded-md border border-line sm:w-60"
             />
-            <span className="min-w-0">
-              <span className="block text-xs font-medium text-accent">{event.pass}</span>
-              <span className="mt-1 block font-semibold">
-                {event.name} — {event.subtitle}
+            <span className="min-w-0 flex-1">
+              <span className="type-heading block">{event.name}</span>
+              <span className="block text-sm">{event.subtitle}</span>
+              <span className="mt-2.5 block text-[13px] leading-relaxed text-muted">
+                {event.date}
+                <br />
+                {event.venue}
+                <br />
+                {event.pass}
               </span>
-              <span className="mt-1 block text-sm text-muted">{event.date}</span>
-              <span className="block text-sm text-muted">{event.venue}</span>
             </span>
-          </motion.label>
+            <span
+              className="grid size-5 shrink-0 place-items-center rounded-full border border-ink/25 bg-white transition-colors group-has-checked:border-accent group-has-checked:bg-accent"
+              aria-hidden
+            >
+              <Check className="size-3 text-white opacity-0 group-has-checked:opacity-100" />
+            </span>
+          </label>
         ))}
       </fieldset>
 
-      <div className="h-fit min-w-0 space-y-5 rounded-2xl border border-line bg-white p-4 sm:p-6 lg:sticky lg:top-24">
+      <div className="h-fit min-w-0 space-y-6 border-t border-line px-5 py-8 sm:px-10 lg:sticky lg:top-16 lg:col-span-5 lg:border-t-0">
         {state.step !== "idle" && state.step !== "error" && (
           <Stepper step={state.step} network={network} />
         )}
 
         {state.step === "confirmed" ? (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-            <h2 className="text-lg font-semibold">Your ticket is on-chain</h2>
+            <h2 className="type-heading">Your ticket is on-chain</h2>
             <p className="mt-1 text-sm text-muted">
               {state.event.name} — {state.event.subtitle}
             </p>
@@ -202,11 +214,14 @@ export function MintPanel() {
         ) : (
           <>
             <div>
-              <p className="text-sm text-muted">Selected</p>
-              <p className="font-semibold">
-                {selected.name} — {selected.subtitle}
-              </p>
-              <p className="mt-1 text-sm text-muted">Mint fee: free. Gas is sponsored.</p>
+              <h2 className="type-heading">Order summary</h2>
+              <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
+                <SummaryRow label="Ticket" value={`${selected.name}, ${selected.pass}`} />
+                <SummaryRow label="Network" value={status ? NETWORKS[network].label : "Checking…"} />
+                <SummaryRow label="Mint fee" value="$0.00" />
+                <SummaryRow label="Network gas" value="Paid by the relayer" />
+                <SummaryRow label="You pay" value="$0.00" strong />
+              </dl>
             </div>
 
             {SITE_KEY ? (
@@ -236,7 +251,7 @@ export function MintPanel() {
             <MobileMetaMaskLink />
 
             {state.step === "error" && (
-              <div role="alert" className="rounded-lg border border-line bg-canvas p-4 text-sm">
+              <div role="alert" className="rounded-md border border-line bg-white p-4 text-sm">
                 <p>{state.message}</p>
                 {state.receipt && (
                   <p className="mt-2">
@@ -250,6 +265,15 @@ export function MintPanel() {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function SummaryRow({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <div className={`flex justify-between gap-6 py-3 ${strong ? "font-semibold" : ""}`}>
+      <dt className={strong ? "" : "text-muted"}>{label}</dt>
+      <dd className="text-right tabular-nums">{value}</dd>
     </div>
   );
 }

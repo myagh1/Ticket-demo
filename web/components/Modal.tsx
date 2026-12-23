@@ -38,10 +38,10 @@ export function Modal({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="rounded-2xl border border-line bg-white p-6"
+        className="rounded-lg border border-line bg-white p-6"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-lg font-semibold tracking-tight">
+          <h2 id={titleId} className="type-heading">
             {title}
           </h2>
           <button

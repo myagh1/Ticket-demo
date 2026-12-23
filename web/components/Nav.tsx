@@ -11,6 +11,7 @@ import { NETWORKS } from "@/lib/networks";
 const LINKS = [
   { href: "/", label: "Overview" },
   { href: "/mint", label: "Mint" },
+  { href: "/smart-contracts", label: "Smart Contracts" },
   { href: "/tickets", label: "My Tickets" },
 ] as const;
 
@@ -19,47 +20,44 @@ export function Nav() {
   const { data } = useStatus();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 md:flex-nowrap lg:gap-x-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid size-7 place-items-center rounded-lg bg-ink text-white">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur">
+      <nav className="mx-auto flex max-w-[76rem] flex-wrap items-center gap-x-5 px-5 sm:px-10 md:h-16 md:flex-nowrap lg:gap-x-8">
+        <Link href="/" className="flex h-14 items-center gap-2.5 font-semibold tracking-tight">
+          <span className="grid size-7 place-items-center rounded-md bg-ink text-white">
             <Ticket className="size-4" aria-hidden />
           </span>
           TicketPass
         </Link>
-        <ul className="order-3 flex gap-1 text-sm md:order-none">
+        <ul className="order-3 flex w-full justify-between text-[13px] sm:justify-start sm:gap-6 sm:text-sm md:order-none md:h-full md:w-auto md:gap-5 lg:gap-7">
           {LINKS.map(({ href, label }) => (
-            <li key={href}>
+            <li key={href} className="md:h-full">
               <Link
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className="block rounded-md px-2 py-1.5 whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:bg-ink/5 aria-[current=page]:text-ink lg:px-3"
+                className="-mb-px flex h-10 items-center border-b-2 border-transparent whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink md:h-[calc(100%+1px)]"
               >
                 {label}
               </Link>
             </li>
           ))}
         </ul>
-        {/* On narrow screens the pill moves to the second row, beside the links. */}
+        {/* Narrow screens have no room for this; the pages repeat it where it matters. */}
         {data && (
-          <span className="order-4 ml-auto flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium whitespace-nowrap md:order-none">
+          <span className="ml-auto hidden shrink-0 items-center gap-2 text-[13px] whitespace-nowrap text-muted lg:flex">
             <span
               className={`size-1.5 rounded-full ${data.activeNetwork === "base" ? "bg-emerald-500" : "bg-amber-500"}`}
               aria-hidden
             />
-            <span className="hidden lg:inline">{NETWORKS[data.activeNetwork].label}</span>
-            <span className="lg:hidden">{data.activeNetwork === "base" ? "Base" : "Sepolia"}</span>
+            {NETWORKS[data.activeNetwork].label}
           </span>
         )}
-        <div className={`order-2 ml-auto shrink-0 whitespace-nowrap md:order-none ${data ? "md:ml-0" : ""}`}>
+        <div className={`order-2 ml-auto shrink-0 whitespace-nowrap md:order-none ${data ? "lg:ml-0" : ""}`}>
           <ConnectButton
             showBalance={false}
             chainStatus={{ smallScreen: "none", largeScreen: "icon" }}
             accountStatus="address"
           />
         </div>
-        {/* Starts the second row on narrow screens. */}
-        <div className="order-2 basis-full md:hidden" aria-hidden />
       </nav>
     </header>
   );
