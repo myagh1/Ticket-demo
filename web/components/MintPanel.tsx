@@ -148,7 +148,7 @@ export function MintPanel() {
               </span>
             </span>
             <span
-              className="grid size-5 shrink-0 place-items-center rounded-full border border-[#c9ced8] bg-white transition-colors group-has-checked:border-accent group-has-checked:bg-accent"
+              className="grid size-5 shrink-0 place-items-center rounded-full border border-[#858d9b] bg-white transition-colors group-has-checked:border-accent group-has-checked:bg-accent"
               aria-hidden
             >
               <Check className="size-3 text-white opacity-0 group-has-checked:opacity-100" />

@@ -125,11 +125,15 @@ export function TransferModal({
               placeholder="0x…"
               autoComplete="off"
               spellCheck={false}
-              className="mt-1.5 w-full rounded-xl border border-[#c9ced8] px-3 py-2.5 font-mono text-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+              aria-invalid={Boolean(to) && !valid}
+              aria-describedby={to && !valid ? "recipient-error" : undefined}
+              className="mt-1.5 w-full rounded-xl border border-[#858d9b] px-3 py-2.5 font-mono text-xs placeholder:text-muted"
             />
           </label>
           {to && !valid && (
-            <p className="text-sm text-red-700">Enter a valid address other than your own.</p>
+            <p id="recipient-error" className="text-sm text-red-700">
+              Enter a valid address other than your own.
+            </p>
           )}
           <p className="text-sm text-muted">
             A transfer can&apos;t be undone. Your wallet pays a small network fee on{" "}

@@ -48,7 +48,7 @@ export function CodeLine({
       className={`flex border-l-2 pr-5 transition-colors ${marked ? "border-accent bg-accent-soft" : "border-transparent"}`}
     >
       <span
-        className="w-12 shrink-0 pr-4 text-right text-[#8a93a3] select-none sm:w-16"
+        className="w-12 shrink-0 pr-4 text-right text-[#5f6b7c] select-none sm:w-16"
         aria-hidden
       >
         {number}

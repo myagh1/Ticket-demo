@@ -79,10 +79,15 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
         <summary className="cursor-pointer px-4 py-2.5 font-medium text-ink">
           Import manually in MetaMask
         </summary>
-        <div className="space-y-2 border-t border-line p-3">
-          <p>
-            In MetaMask, choose Import NFT on <span className="text-ink">{label}</span> and enter:
-          </p>
+        <div className="space-y-3 border-t border-line p-4">
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>
+              <span className="font-medium text-ink">Switch MetaMask to {label} first</span>{" "}
+              (otherwise MetaMask flags the contract address as a personal wallet).
+            </li>
+            <li>Open the NFTs tab and choose Import NFT.</li>
+            <li>Paste the contract address and token ID below, then tap Import.</li>
+          </ol>
           <ImportDetails contract={contract} tokenId={tokenId} />
         </div>
       </details>

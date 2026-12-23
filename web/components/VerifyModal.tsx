@@ -31,7 +31,7 @@ export function VerifyModal({ event, network, contract, owner, onClose }: Ticket
       </p>
       <div className="my-5 flex justify-center">
         <div className="rounded-xl border border-line p-4">
-          <QRCodeSVG value={payload} size={192} title="Ticket ownership proof" />
+          <QRCodeSVG value={payload} size={192} title={`QR code with the ownership proof for your ${event.name} ticket`} />
         </div>
       </div>
       <dl className="space-y-2 text-sm">

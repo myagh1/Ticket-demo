@@ -24,9 +24,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#main-content"
+          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-accent px-5 py-2.5 text-[15px] font-medium text-white focus:translate-y-0"
+        >
+          Skip to main content
+        </a>
         <Providers>
           <Nav />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <footer className="border-t border-line">
             <div className="shell flex flex-col justify-between gap-x-14 gap-y-5 py-12 text-sm leading-relaxed text-muted md:flex-row">
               <Link href="/" className="text-base font-semibold tracking-tight text-ink">

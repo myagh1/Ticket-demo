@@ -107,7 +107,6 @@ export function HeroPass() {
       <button
         type="button"
         onClick={() => setFlipped((value) => !value)}
-        aria-pressed={flipped}
         className="group mx-auto mt-5 flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
       >
         <RotateCw

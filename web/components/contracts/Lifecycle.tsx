@@ -116,6 +116,7 @@ export function Lifecycle() {
           <div
             role="tabpanel"
             id="stage-panel"
+            tabIndex={0}
             aria-labelledby={`stage-tab-${active}`}
             className="min-h-[27rem] sm:min-h-[20rem] lg:min-h-[28rem]"
           >

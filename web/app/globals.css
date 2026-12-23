@@ -90,8 +90,9 @@ body {
   color: var(--color-ink);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
+/* One focus ring for everything. !important because RainbowKit's reset removes outlines. */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-accent) !important;
   outline-offset: 2px;
 }
 
