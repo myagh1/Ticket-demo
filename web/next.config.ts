@@ -38,6 +38,8 @@ const contentSecurityPolicy = {
     "https://explorer-api.walletconnect.com",
     "https://pulse.walletconnect.org",
     "https://api.web3modal.org",
+    // MetaMask relay. On phones the MetaMask app only opens once this has connected.
+    "wss://metamask-sdk.api.cx.metamask.io",
     // Coinbase Wallet
     "https://www.walletlink.org",
     "wss://www.walletlink.org",
