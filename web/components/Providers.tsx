@@ -55,6 +55,7 @@ function WalletKit({ children }: { children: ReactNode }) {
     <RainbowKitProvider
       theme={theme}
       modalSize="compact"
+      appInfo={{ appName: "TicketPass", learnMoreUrl: "https://ethereum.org/wallets/" }}
       initialChain={data ? NETWORKS[data.activeNetwork].chain : undefined}
     >
       {children}
