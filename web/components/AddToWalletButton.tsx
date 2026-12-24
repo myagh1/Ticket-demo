@@ -66,8 +66,26 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
   const contract = useStatus().data?.contracts[network];
 
   if (!contract || status !== "connected" || !connector) return null;
-  // Coinbase Wallet finds Base NFTs on its own.
-  if (connector.id.toLowerCase().includes("coinbase")) return null;
+  // Coinbase Wallet finds Base NFTs on its own, so link to it instead of asking it to add one.
+  if (connector.id.toLowerCase().includes("coinbase")) {
+    return (
+      <div className="w-full">
+        <a
+          href="https://wallet.coinbase.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${secondaryButton} w-full`}
+        >
+          <Wallet className="size-4" aria-hidden />
+          View in Coinbase Wallet
+        </a>
+        <p className="mt-2 text-sm text-muted">
+          Coinbase Wallet detects Base NFTs automatically. Check your NFTs tab (or Hidden assets in
+          Settings) if it doesn&apos;t appear right away.
+        </p>
+      </div>
+    );
+  }
 
   const { chain, label } = NETWORKS[network];
   const busy = state === "switching" || state === "adding";
