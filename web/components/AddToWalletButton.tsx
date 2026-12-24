@@ -71,7 +71,7 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
     return (
       <div className="w-full">
         <a
-          href="https://wallet.coinbase.com"
+          href="https://keys.coinbase.com"
           target="_blank"
           rel="noopener noreferrer"
           className={`${secondaryButton} w-full`}
@@ -80,8 +80,8 @@ export function AddToWalletButton({ network, tokenId }: { network: NetworkName; 
           View in Coinbase Wallet
         </a>
         <p className="mt-2 text-sm text-muted">
-          Coinbase Wallet detects Base NFTs automatically. Check your NFTs tab (or Hidden assets in
-          Settings) if it doesn&apos;t appear right away.
+          Sign in with your passkey to view your Base NFTs, or check your NFTs / Hidden assets in the
+          Base app.
         </p>
       </div>
     );
