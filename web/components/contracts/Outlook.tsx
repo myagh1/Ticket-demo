@@ -246,7 +246,8 @@ function SampleDiploma() {
         <div className="relative w-full overflow-hidden rounded-xl border border-line bg-white px-6 py-9 shadow-raised sm:px-9">
           <div className="rosette -top-24 -right-24 w-72 bg-accent/12" aria-hidden />
           <div className="relative">
-            <p className="text-sm text-muted">Example State University</p>
+            <p className="font-medium">University of Florida</p>
+            <p className="mt-0.5 text-sm text-muted">Warrington College of Business</p>
             <p className="mt-6 text-2xl font-medium tracking-tight sm:text-3xl">
               Bachelor of Science
             </p>
@@ -261,7 +262,7 @@ function SampleDiploma() {
         </div>
       </div>
       <figcaption className="mt-4 text-sm text-muted">
-        A made-up example. This credential does not exist.
+        A made-up example for illustration. The university did not issue this credential.
       </figcaption>
     </figure>
   );
