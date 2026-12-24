@@ -1,9 +1,9 @@
 "use client";
 
-import { ConnectButton } from "@rainbow-me/rainbowkit";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { WalletButton } from "@/components/WalletButton";
 import { useStatus } from "@/hooks/useStatus";
 import { NETWORKS } from "@/lib/networks";
 
@@ -65,12 +65,7 @@ export function Nav() {
           </span>
         )}
         <div className={`order-2 ml-auto shrink-0 whitespace-nowrap md:order-none ${data ? "lg:ml-0" : ""}`}>
-          <ConnectButton
-            label="Connect wallet"
-            showBalance={false}
-            chainStatus={{ smallScreen: "none", largeScreen: "icon" }}
-            accountStatus="address"
-          />
+          <WalletButton />
         </div>
       </nav>
     </header>
