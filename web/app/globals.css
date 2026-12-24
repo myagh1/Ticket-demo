@@ -96,6 +96,36 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * Pressing and holding a wallet button on a phone should not change its shape. [data-rk] wraps the
+ * whole app and RainbowKit's dialogs, so these rules cover our own buttons too.
+ */
+[data-rk] :is(button, [role="button"], [role="dialog"] a) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The ring is for keyboards only, and outlines follow each button's own rounded corners. */
+[data-rk] :is(button, [role="button"], [role="dialog"] a):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/*
+ * On touch, RainbowKit scales a pressed button and lays a square box over it. Phones also keep
+ * :hover after a tap, so both states are reset. !important because its styles may load later.
+ */
+@media (pointer: coarse) {
+  [data-rk] :is(button, [role="button"], [role="dialog"] a):is(:hover, :active) {
+    transform: none !important;
+  }
+
+  [data-rk] :is(button, [role="button"], [role="dialog"] a):active::after {
+    content: none !important;
+  }
+}
+
 ::selection {
   background: #d9defb;
   color: var(--color-ink);
