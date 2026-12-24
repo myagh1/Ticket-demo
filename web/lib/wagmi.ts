@@ -13,6 +13,15 @@ const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim();
 // "all" offers Coinbase Smart Wallet (passkey) in the browser as well as the Coinbase Wallet app.
 coinbaseWallet.preference = "all";
 
+/**
+ * "Browser Wallet" can only reach a wallet built into this browser: an extension, or a wallet app's
+ * own browser. Anywhere else tapping it would do nothing, so it is left out of the list.
+ */
+const browserWallet = () => ({
+  ...injectedWallet(),
+  hidden: () => typeof window === "undefined" || !("ethereum" in window),
+});
+
 // Without a WalletConnect project id, only browser-extension wallets are offered. They connect
 // directly, so local development works with no extra setup.
 const connectors = connectorsForWallets(
@@ -20,8 +29,8 @@ const connectors = connectorsForWallets(
     {
       groupName: "Wallets",
       wallets: projectId
-        ? [injectedWallet, metaMaskWallet, coinbaseWallet, walletConnectWallet]
-        : [injectedWallet],
+        ? [browserWallet, metaMaskWallet, coinbaseWallet, walletConnectWallet]
+        : [browserWallet],
     },
   ],
   // RainbowKit requires a value even when no WalletConnect wallet is listed.
